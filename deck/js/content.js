@@ -19,6 +19,45 @@ window.SLIDES = [
     notes: T('Heute zeigen wir, wo die Reise hingeht: unser neues Gebäude, wie es aussehen soll, wie wir planen und wo wir finanziell stehen.',
              'اليوم نُريكم وجهة رحلتنا: مبنانا الجديد، وكيف نتصوّره، وكيف نخطّط له، وأين نقف مالياً.') },
 
+  // 2b ── Alahibba in Zahlen (Quelle: alahibba.de/de/donation)
+  { type: 'numbers',
+    kicker: T('ALAHIBBA IN ZAHLEN', 'الأحبّة بالأرقام'),
+    title: T('Eine lebendige Gemeinde', 'جماعة نابضة بالحياة'),
+    stats: [
+      { v: 2010, plain: true, h: T('Gegründet', 'تأسّس'), p: T('als gemeinnütziger Verein', 'كجمعية غير ربحية') },
+      { v: 400, pre: T('bis zu', 'حتى'), h: T('Besucher', 'مصلٍّ'), p: T('beim Freitagsgebet', 'في صلاة الجمعة') },
+      { v: 287, h: T('Mitglieder', 'عضواً'), p: T('aktive Vereinsmitglieder', 'نشطاً في الجمعية') },
+      { v: 120, h: T('Schüler:innen', 'طالب وطالبة'), p: T('besuchen jährlich unsere Akademien', 'يلتحقون سنوياً بأكاديمياتنا') }
+    ],
+    items: [T('Freitagsgebet auf Deutsch und Arabisch', 'خطبة وصلاة الجمعة بالألمانية والعربية'), T('Tarawih und Qiyam im Ramadan', 'التراويح والقيام في رمضان'),
+            T('Vorträge, Konferenzen, Kurse und Feste', 'محاضرات ومؤتمرات ودورات واحتفالات'), T('Unterricht mit Simultanübersetzung', 'دروس بترجمة فورية لغير الناطقين بالعربية')],
+    notes: T('Bevor wir über das Gebäude sprechen: Das ist die Gemeinde, für die wir bauen. Seit 2010 gewachsen, mit bis zu 400 Betenden am Freitag, 287 aktiven Mitgliedern und 120 Schülerinnen und Schülern in unseren Akademien.',
+             'قبل أن نتحدث عن المبنى: هذه هي الجماعة التي نبني من أجلها. نمَت منذ عام 2010، ويحضر الجمعة حتى 400 مصلٍّ، ولدينا 287 عضواً نشطاً و120 طالباً وطالبة في أكاديمياتنا.') },
+
+  // 2c ── Karte
+  { type: 'map',
+    kicker: T('DER NEUE STANDORT', 'الموقع الجديد'),
+    title: T('Augustin-Rösch-Straße 25', 'Augustin-Rösch-Straße 25'),
+    addr: T('80935 München', '80935 ميونخ'),
+    facts: [[863, T('m² Grundstück', 'م² مساحة الأرض')], [610, T('m² Nutzfläche', 'م² مساحة الاستخدام')]],
+    reach: T('Erreichbarkeit in Minuten', 'مدة الوصول بالدقائق'),
+    modes: [[T('Auto', 'سيارة'), 7], [T('Rad', 'دراجة'), 6], [T('zu Fuß', 'مشياً'), 17]],
+    reset: T('Gesamtansicht', 'عرض الكل'),
+    groups: [
+      { h: T('U-Bahn U2', 'مترو U2'), pts: [
+        { ll: [48.1959252, 11.5718148], t: T('Am Hart', 'Am Hart'), k: 'sub' },
+        { ll: [48.2043435, 11.5693933], t: T('Harthof', 'Harthof'), k: 'sub' },
+        { ll: [48.2122973, 11.5636448], t: T('Dülferstraße', 'Dülferstraße'), k: 'sub' } ] },
+      { h: T('Bus', 'الحافلات'), pts: [
+        { ll: [48.2011946, 11.563485], t: T('Augustin-Rösch-Straße', 'Augustin-Rösch-Straße'), k: 'bus' },
+        { ll: [48.2001069, 11.5604401], t: T('Olschewskibogen', 'Olschewskibogen'), k: 'bus' } ] },
+      { h: T('In der Nähe', 'بالقرب منّا'), pts: [
+        { ll: [48.2128152, 11.5636914], t: T('MIRA Einkaufszentrum', 'مركز MIRA التجاري'), k: 'shop' } ] }
+    ],
+    home: { ll: [48.2009684, 11.5593053], t: T('Neue Al-Ahibba Moschee', 'مسجد الأحبّة الجديد') },
+    notes: T('Hier steht unser neues Zuhause: Augustin-Rösch-Straße 25 in München. Mit der U2 bis Dülferstraße, Harthof oder Am Hart, oder mit dem Bus bis Augustin-Rösch-Straße. Tippt auf die Haltestellen, dann zoomt die Karte dorthin.',
+             'هنا بيتنا الجديد: Augustin-Rösch-Straße 25 في ميونخ. بالمترو U2 حتى Dülferstraße أو Harthof أو Am Hart، أو بالحافلة حتى Augustin-Rösch-Straße. المسوا المحطات لتقترب الخريطة منها.') },
+
   // 3 ── Highlight: Fläche
   { type: 'area',
     kicker: T('DAS HIGHLIGHT', 'الأبرز'),
@@ -72,6 +111,30 @@ window.SLIDES = [
     more: T('Mehr dazu', 'المزيد'),
     notes: T('Ein Gebäude für alle: Männer, Frauen, Kinder, Jugendliche und Familien finden hier ihren Platz.',
              'مبنى للجميع: الرجال والنساء والأطفال والشباب والأسر، لكلٍّ منهم هنا مكانه.') },
+
+  // 7b ── Grundrisse (Quelle: campaign.alahibba.de)
+  { type: 'floors',
+    kicker: T('GRUNDRISSE', 'مخططات الطوابق'),
+    title: T('Drei Etagen, viele Möglichkeiten', 'ثلاثة طوابق وإمكانات كثيرة'),
+    warn: T('Visualisierung einer möglichen Aufteilung – nicht der endgültige Plan.', 'تصوّر لتوزيع محتمل، وليس المخطط النهائي.'),
+    floors: [
+      { tab: T('Erdgeschoss', 'الطابق الأرضي'), img: 'floor-eg.jpg', w: 868, h: 1200,
+        legend: [
+          [1, T('Gebetssaal', 'قاعة الصلاة'), [[408, 937]]], [2, T('Waschbereich', 'مكان الوضوء'), [[396, 543]]], [3, T('WC', 'دورات المياه'), [[478, 543]]],
+          [4, T('Büro', 'المكتب'), [[205, 579]]], [5, T('Empfang', 'الاستقبال'), [[655, 274]]], [6, T('Eingang', 'المدخل'), [[647, 559]]],
+          [7, T('Garage', 'المرآب'), [[204, 270]]], [8, T('Treppenhaus', 'الدرج'), [[438, 351]]] ] },
+      { tab: T('1. Obergeschoss', 'الطابق الأول'), img: 'floor-1.jpg', w: 1200, h: 1007,
+        legend: [
+          [1, T('Gebetssaal der Frauen', 'قاعة صلاة النساء'), [[286, 524], [862, 745]]], [2, T('Sanitär und Waschbereich', 'دورات المياه والوضوء'), [[559, 823]]],
+          [3, T('Lounge', 'صالة استراحة'), [[822, 333]]], [4, T('Küche', 'المطبخ'), [[1017, 378]]], [5, T('Treppenhaus', 'الدرج'), [[568, 525]]] ] },
+      { tab: T('2. Obergeschoss', 'الطابق الثاني'), img: 'floor-2.jpg', w: 1125, h: 1200,
+        legend: [
+          [1, T('Mitarbeiterraum', 'غرفة العاملين'), [[362, 586]]], [2, T('Besprechungsraum', 'غرفة الاجتماعات'), [[453, 185]]],
+          [3, T('Drei Unterrichtsräume', 'ثلاث قاعات دراسية'), [[360, 1131], [625, 1131], [889, 1131]]], [4, T('Küche', 'المطبخ'), [[881, 248]]],
+          [5, T('Sanitär', 'دورات المياه'), [[725, 224]]], [6, T('Lounge', 'صالة استراحة'), [[922, 684]]], [7, T('Terrasse', 'الشرفة'), [[127, 888]]], [8, T('Flur', 'الممر'), [[598, 738]]] ] }
+    ],
+    notes: T('Und so könnte das Haus innen aussehen: im Erdgeschoss der Gebetssaal, im ersten Stock der Gebetssaal der Frauen, ganz oben Unterrichtsräume und Terrasse. Tippt auf die Etagen und auf die Räume. Wichtig: Das ist eine Visualisierung, nicht der endgültige Plan.',
+             'وهكذا يمكن أن يبدو المبنى من الداخل: في الطابق الأرضي قاعة الصلاة، وفي الأول قاعة صلاة النساء، وفي الأعلى القاعات الدراسية والشرفة. المسوا الطوابق والغرف. مهم: هذا تصوّر وليس المخطط النهائي.') },
 
   // 8–12 ── Beispielbilder
   { type: 'feature', img: 'women.jpg', tag: T('BEISPIELBILD', 'صورة توضيحية'),

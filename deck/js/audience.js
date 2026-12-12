@@ -47,8 +47,8 @@
       });
       let sx = 0, sy = 0;
       const v = $('view');
-      v.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-      v.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      v.addEventListener('touchstart', e => { if (e.target.closest('.leaflet-container')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      v.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { const d = (dx < 0 ? 1 : -1) * (document.dir === 'rtl' ? -1 : 1); manual(cur + d); } }, { passive: true });
       Sync.listen(m => {
         presI = m.i; if (m.lang) presLang = m.lang;

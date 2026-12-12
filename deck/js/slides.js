@@ -88,6 +88,44 @@
     </div>
     <p class="bignote soft ${rv(8)}">${esc(c.note[L])}</p>`;
 
+  R.numbers = (c, L) => `
+    ${head(c, L)}
+    <div class="grid4 stats">
+      ${c.stats.map((x, i) => `<div class="card stat ${rv(2 + i)}">${x.pre ? `<small>${esc(x.pre[L])}</small>` : '<small>&nbsp;</small>'}<b class="num">${x.plain ? x.v : `<span class="cu" data-v="${x.v}">${x.v}</span>`}</b><h3>${esc(x.h[L])}</h3><p>${esc(x.p[L])}</p></div>`).join('')}
+    </div>
+    <ul class="bul two-col">${c.items.map((t, i) => `<li class="${rv(6 + i)}">${esc(t[L])}</li>`).join('')}</ul>`;
+
+  R.map = (c, L) => {
+    let n = 0;
+    const groups = c.groups.map(g => `<div class="mgrp ${rv(3)}"><h4>${esc(g.h[L])}</h4>${g.pts.map(p => `<button class="mpt" data-lat="${p.ll[0]}" data-lng="${p.ll[1]}" data-k="${p.k}" data-i="${n++}">${esc(p.t[L])}</button>`).join('')}</div>`).join('');
+    return `${head(c, L)}
+      <div class="mapwrap">
+        <div class="mapbox rv" style="--d:2"><div class="map" data-map data-home="${c.home.ll.join(',')}" data-name="${esc(c.home.t[L])}"><span class="ph">${esc(c.home.t[L])}</span></div>
+          <button class="mreset" data-reset>${esc(c.reset[L])}</button></div>
+        <aside class="minfo">
+          <div class="addr ${rv(2)}"><button class="mpt home" data-home-btn data-lat="${c.home.ll[0]}" data-lng="${c.home.ll[1]}">${esc(c.home.t[L])}</button><p>${esc(c.title[L])}<br>${esc(c.addr[L])}</p>
+            <div class="mfacts">${c.facts.map(f => `<span><b class="num">${f[0]}</b> ${esc(f[1][L])}</span>`).join('')}</div></div>
+          ${groups}
+          <div class="mgrp ${rv(5)}"><h4>${esc(c.reach[L])}</h4><div class="modes">${c.modes.map(m => `<span><b class="num">${m[1]}</b>${esc(m[0][L])}</span>`).join('')}</div></div>
+        </aside>
+      </div>`;
+  };
+
+  R.floors = (c, L) => `
+    ${head(c, L)}
+    <div class="fl" data-floors>
+      <div class="fl-main">
+        <div class="fl-tabs ${rv(2)}">${c.floors.map((f, i) => `<button class="${i === 0 ? 'on' : ''}" data-f="${i}">${esc(f.tab[L])}</button>`).join('')}</div>
+        ${c.floors.map((f, i) => `
+        <div class="fl-pane ${i === 0 ? 'on' : ''}" data-pane="${i}">
+          <div class="fl-img rv" style="--d:3"><span class="pl"><img src="assets/img/${f.img}" alt="">
+            ${f.legend.map(l => l[2].map(([x, y]) => `<i class="hs" data-n="${l[0]}" style="left:${(x / f.w * 100).toFixed(2)}%;top:${(y / f.h * 100).toFixed(2)}%"></i>`).join('')).join('')}</span></div>
+          <ol class="fl-leg">${f.legend.map(l => `<li class="tap ${rv(3)}" data-n="${l[0]}"><b>${l[0]}</b><span>${esc(l[1][L])}</span></li>`).join('')}</ol>
+        </div>`).join('')}
+      </div>
+    </div>
+    <p class="soft fl-warn ${rv(6)}">${esc(c.warn[L])}</p>`;
+
   R.section = (c, L) => `
     <div class="center section">
       <div class="kicker rv" style="--d:0">${esc(c.kicker[L])}</div>
@@ -222,6 +260,16 @@
         tr.addEventListener('click', () => set(!tr.classList.contains('hl')));
       });
     });
+    root.querySelectorAll('[data-floors]').forEach(box => {
+      const panes = [...box.querySelectorAll('.fl-pane')], tabs = [...box.querySelectorAll('.fl-tabs button')];
+      tabs.forEach(t => t.addEventListener('click', () => { const i = +t.dataset.f; tabs.forEach((x, k) => x.classList.toggle('on', k === i)); panes.forEach((p, k) => p.classList.toggle('on', k === i)); }));
+      panes.forEach(p => p.querySelectorAll('.fl-leg li').forEach(li => {
+        const set = on => p.querySelectorAll('.hs').forEach(h => h.classList.toggle('pulse', on && h.dataset.n === li.dataset.n));
+        li.addEventListener('mouseenter', () => set(true)); li.addEventListener('mouseleave', () => set(false));
+        li.addEventListener('click', () => { const was = li.classList.contains('sel'); p.querySelectorAll('li.sel').forEach(x => x.classList.remove('sel')); if (!was) li.classList.add('sel'); p.querySelectorAll('.hs').forEach(h => h.classList.toggle('pulse', !was && h.dataset.n === li.dataset.n)); });
+      }));
+    });
+    root.querySelectorAll('[data-map]').forEach(el => initMap(el, root));
     const tl = root.querySelector('[data-tl]');
     if (tl) {
       const steps = [...tl.querySelectorAll('.step')], bar = tl.querySelector('.tl-line i');
@@ -233,6 +281,33 @@
   function wireQr(root) {
     const qr = root.querySelector('[data-qr]');
     if (qr && window.qrcode) { const q = qrcode(0, 'M'); q.addData(qr.dataset.qr); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
+  }
+
+  // ───────── Karte (Leaflet + OpenStreetMap/CARTO) ─────────
+  function initMap(el, root) {
+    if (!window.L) return;
+    const home = el.dataset.home.split(',').map(Number);
+    const map = L.map(el, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, tap: true }).setView(home, 14);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, className: 'dark-tiles', attribution: '© OpenStreetMap-Mitwirkende' }).addTo(map);
+    const pin = L.marker(home, { icon: L.divIcon({ className: 'pinwrap', html: '<div class="pin"><i></i><b></b></div>', iconSize: [44, 44], iconAnchor: [22, 22] }), zIndexOffset: 1000 }).addTo(map);
+    pin.bindTooltip(el.dataset.name, { permanent: true, direction: 'top', offset: [0, -18], className: 'mtip main' });
+    const pts = [home], marks = [];
+    root.querySelectorAll('.mpt[data-i]').forEach(b => {
+      const ll = [+b.dataset.lat, +b.dataset.lng]; pts.push(ll);
+      const m = L.marker(ll, { icon: L.divIcon({ className: 'dotwrap', html: `<div class="dot ${b.dataset.k}"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] }) }).addTo(map);
+      m.bindTooltip(b.textContent, { direction: 'top', offset: [0, -8], className: 'mtip' });
+      marks.push([b, m]); m.on('click', () => focus(b, m));
+    });
+    const all = () => map.flyToBounds(L.latLngBounds(pts), { padding: [60, 60], duration: .9 });
+    map.fitBounds(L.latLngBounds(pts), { padding: [60, 60] });
+    function focus(b, m) {
+      root.querySelectorAll('.mpt.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel');
+      map.flyTo([+b.dataset.lat, +b.dataset.lng], 16, { duration: .9 }); if (m) m.openTooltip();
+    }
+    marks.forEach(([b, m]) => b.addEventListener('click', () => focus(b, m)));
+    root.querySelector('[data-home-btn]').addEventListener('click', e => { root.querySelectorAll('.mpt.sel').forEach(x => x.classList.remove('sel')); e.currentTarget.classList.add('sel'); map.flyTo(home, 17, { duration: .9 }); });
+    root.querySelector('[data-reset]').addEventListener('click', () => { root.querySelectorAll('.mpt.sel').forEach(x => x.classList.remove('sel')); all(); });
+    setTimeout(() => map.invalidateSize(), 400);
   }
 
   // ───────── Bühne ─────────
