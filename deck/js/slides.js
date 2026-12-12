@@ -183,10 +183,10 @@
       <div class="orn rv" style="--d:2"><i></i><b></b><i></i></div>
       <p class="thanks rv" style="--d:2">${esc(c.thanks[L])}</p>
       <div class="donate rv" style="--d:3">${has ? `
-        ${d.qrText ? `<div class="qrbox" data-qr="${esc(d.qrText)}"></div>` : ''}
+        ${d.qrText ? `<div class="qrwrap"><div class="qrbox" data-qr="${esc(d.qrText)}"></div><small>${c.online[L]}</small></div>` : ''}
         <div class="dtxt">${d.holder ? `<small>${c.holder[L]}</small><b>${esc(d.holder)}</b>` : ''}
           ${d.iban ? `<small>IBAN</small><b class="num">${esc(d.iban)}</b>` : ''}
-          ${d.bank ? `<small>BIC / Bank</small><b>${esc(d.bank)}</b>` : ''}
+          ${d.bank ? `<small>BIC</small><b>${esc(d.bank)}</b>` : ''}
           ${d.reference ? `<small>${c.ref[L]}</small><b>${esc(d.reference)}</b>` : ''}</div>`
       : `<span>[ ${esc(c.donate[L])} ]</span>`}</div>
     </div>`;
@@ -229,6 +229,8 @@
       steps.forEach((s, i) => s.addEventListener('click', () => go(i)));
       setTimeout(() => go(0), 50);
     }
+  }
+  function wireQr(root) {
     const qr = root.querySelector('[data-qr]');
     if (qr && window.qrcode) { const q = qrcode(0, 'M'); q.addData(qr.dataset.qr); q.make(); qr.innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); }
   }
@@ -255,6 +257,7 @@
       this.stage.innerHTML = render(i, this.L);
       const sl = this.stage.firstElementChild;
       if (!animate) sl.classList.add('still'); else wire(sl);
+      wireQr(sl);
       this.wrap.scrollTop = 0; this.fit();
       return this;
     }

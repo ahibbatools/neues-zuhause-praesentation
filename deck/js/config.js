@@ -13,10 +13,11 @@ window.CONFIG = {
 
   // Letzte Folie: Spendenkonto. Leer lassen, dann erscheint der Platzhalter aus der Originalfolie.
   DONATION: {
-    holder: "",   // z. B. "Alahibba e.V."
-    iban: "",     // z. B. "DE00 0000 0000 0000 0000 00"
-    bank: "",
-    reference: "",
-    qrText: ""    // Text/Link, der als QR-Code gezeigt werden soll (z. B. Spenden-Link)
+    // Quelle: campaign.alahibba.de/donate/mosque-building (offizielle Spendenseite)
+    holder: "Muslimisches Kulturforum München e.V.",
+    iban: "DE15 5023 4500 0783 6700 01",
+    bank: "KTAGDEFFXXX",                      // BIC
+    reference: "Alahibba Project",
+    qrText: "https://campaign.alahibba.de/donate/mosque-building"   // QR führt zur Online-Spende
   }
 };

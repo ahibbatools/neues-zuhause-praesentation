@@ -247,7 +247,7 @@ window.SLIDES = [
     dua: T('جزاكم الله خيراً', 'جزاكم الله خيراً'),
     thanks: T('Vielen Dank für eure Unterstützung.', 'شكراً جزيلاً على دعمكم.'),
     donate: T('Spendenkonto / IBAN oder Spenden-QR-Code', 'حساب التبرعات / IBAN أو رمز QR للتبرع'),
-    holder: T('Kontoinhaber', 'صاحب الحساب'), ref: T('Verwendungszweck', 'سبب التحويل'),
+    holder: T('Kontoinhaber', 'صاحب الحساب'), online: T('Online spenden', 'تبرّع عبر الإنترنت'), ref: T('Verwendungszweck', 'سبب التحويل'),
     notes: T('Möge Allah euch alle belohnen. Wer das Projekt unterstützen möchte, findet hier unser Spendenkonto.',
              'جزاكم الله جميعاً خيراً. من أراد دعم المشروع فسيجد هنا حساب التبرعات.') }
 ];
