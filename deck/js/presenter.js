@@ -51,6 +51,9 @@
     Sync.listen(() => {}, ok => { $('live').classList.toggle('on', ok); $('liveTxt').textContent = ok ? 'Publikum verbunden' : 'Verbinde …'; });
     go(+qs.get('s') || 0); t0 = Date.now();
     setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
+    const sendVid = () => { const v = $('pmain').querySelector('video'); if (v) Sync.local({ i: cur, lang: L, vid: { playing: !v.paused, t: v.currentTime } }); };
+    ['play', 'pause', 'seeked'].forEach(ev => $('pmain').addEventListener(ev, sendVid, true));
+    setInterval(() => { const v = $('pmain').querySelector('video'); if (v && !v.paused) sendVid(); }, 2000);
     setInterval(publish, 20000);                   // Heartbeat, damit Nachzügler sofort synchron sind
   }
 

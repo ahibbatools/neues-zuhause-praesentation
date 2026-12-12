@@ -119,12 +119,17 @@
         ${c.floors.map((f, i) => `
         <div class="fl-pane ${i === 0 ? 'on' : ''}" data-pane="${i}">
           <div class="fl-img rv" style="--d:3"><span class="pl"><img src="assets/img/${f.img}" alt="">
-            ${f.legend.map(l => l[2].map(([x, y]) => `<i class="hs" data-n="${l[0]}" style="left:${(x / f.w * 100).toFixed(2)}%;top:${(y / f.h * 100).toFixed(2)}%"></i>`).join('')).join('')}</span></div>
+            ${f.legend.map(l => l[2].map(([x, y]) => `<i class="hs${f.badges ? ' bd' : ''}" data-n="${l[0]}" style="left:${(x / f.w * 100).toFixed(2)}%;top:${(y / f.h * 100).toFixed(2)}%"></i>`).join('')).join('')}</span></div>
           <ol class="fl-leg">${f.legend.map(l => `<li class="tap ${rv(3)}" data-n="${l[0]}"><b>${l[0]}</b><span>${esc(l[1][L])}</span></li>`).join('')}</ol>
         </div>`).join('')}
       </div>
     </div>
     <p class="soft fl-warn ${rv(6)}">${esc(c.warn[L])}</p>`;
+
+  R.video = (c, L) => `
+    ${head(c, L)}
+    <div class="vidwrap rv" style="--d:2"><video class="vid" src="${c.src}" poster="${c.poster}" controls playsinline preload="none"></video></div>
+    <p class="soft vcap ${rv(4)}">${esc(c.cap[L])}</p>`;
 
   R.section = (c, L) => `
     <div class="center section">

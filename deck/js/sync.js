@@ -41,6 +41,8 @@ window.Sync = (function () {
         fetch(URLb, { method: 'POST', body: JSON.stringify(m) }).then(r => onStatus(r.ok)).catch(() => onStatus(false));
       }, wait);
     },
+    // nur gleicher Browser (Beamer-Fenster), z. B. Video-Zustand
+    local(state) { if (bc) bc.postMessage(Object.assign({ v: 1, ts: Date.now() }, state)); },
     status(cb) { onStatus = cb; },
     topicUrl: URLb
   };

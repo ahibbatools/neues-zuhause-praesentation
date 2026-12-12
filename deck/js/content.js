@@ -118,20 +118,23 @@ window.SLIDES = [
     title: T('Drei Etagen, viele Möglichkeiten', 'ثلاثة طوابق وإمكانات كثيرة'),
     warn: T('Visualisierung einer möglichen Aufteilung – nicht der endgültige Plan.', 'تصوّر لتوزيع محتمل، وليس المخطط النهائي.'),
     floors: [
-      { tab: T('Erdgeschoss', 'الطابق الأرضي'), img: 'floor-eg.jpg', w: 868, h: 1200,
+      { tab: T('Erdgeschoss', 'الطابق الأرضي'), img: 'plan-eg.jpg', w: 1344, h: 800, badges: true,
         legend: [
-          [1, T('Gebetssaal', 'قاعة الصلاة'), [[408, 937]]], [2, T('Waschbereich', 'مكان الوضوء'), [[396, 543]]], [3, T('WC', 'دورات المياه'), [[478, 543]]],
-          [4, T('Büro', 'المكتب'), [[205, 579]]], [5, T('Empfang', 'الاستقبال'), [[655, 274]]], [6, T('Eingang', 'المدخل'), [[647, 559]]],
-          [7, T('Garage', 'المرآب'), [[204, 270]]], [8, T('Treppenhaus', 'الدرج'), [[438, 351]]] ] },
+          [1, T('Gebetssaal', 'قاعة الصلاة'), [[870, 400]]], [2, T('Mihrab', 'المحراب'), [[1190, 390]]],
+          [3, T('Wasch- und WC-Bereich', 'مكان الوضوء ودورات المياه'), [[215, 215], [210, 300], [410, 255]]],
+          [4, T('Büro und Technik', 'المكتب وغرفة التقنية'), [[545, 300]]], [5, T('Treppenhaus', 'الدرج'), [[220, 395]]],
+          [6, T('Arbeits- und Lernräume', 'غرف العمل والدراسة'), [[215, 495], [215, 600], [520, 530]]],
+          [7, T('Wendeltreppe', 'الدرج الحلزوني'), [[675, 575]]], [8, T('Garage', 'المرآب'), [[520, 690]]] ] },
       { tab: T('1. Obergeschoss', 'الطابق الأول'), img: 'floor-1.jpg', w: 1200, h: 1007,
         legend: [
           [1, T('Gebetssaal der Frauen', 'قاعة صلاة النساء'), [[286, 524], [862, 745]]], [2, T('Sanitär und Waschbereich', 'دورات المياه والوضوء'), [[559, 823]]],
           [3, T('Lounge', 'صالة استراحة'), [[822, 333]]], [4, T('Küche', 'المطبخ'), [[1017, 378]]], [5, T('Treppenhaus', 'الدرج'), [[568, 525]]] ] },
-      { tab: T('2. Obergeschoss', 'الطابق الثاني'), img: 'floor-2.jpg', w: 1125, h: 1200,
+      { tab: T('2. Obergeschoss', 'الطابق الثاني'), img: 'plan-og2.jpg', w: 1232, h: 864, badges: true,
         legend: [
-          [1, T('Mitarbeiterraum', 'غرفة العاملين'), [[362, 586]]], [2, T('Besprechungsraum', 'غرفة الاجتماعات'), [[453, 185]]],
-          [3, T('Drei Unterrichtsräume', 'ثلاث قاعات دراسية'), [[360, 1131], [625, 1131], [889, 1131]]], [4, T('Küche', 'المطبخ'), [[881, 248]]],
-          [5, T('Sanitär', 'دورات المياه'), [[725, 224]]], [6, T('Lounge', 'صالة استراحة'), [[922, 684]]], [7, T('Terrasse', 'الشرفة'), [[127, 888]]], [8, T('Flur', 'الممر'), [[598, 738]]] ] }
+          [1, T('Drei Unterrichtsräume', 'ثلاث قاعات دراسية'), [[255, 265], [470, 265], [665, 265]]], [2, T('Lounge', 'صالة استراحة'), [[905, 265]]],
+          [3, T('Bibliothek', 'المكتبة'), [[705, 585]]], [4, T('Küche', 'المطبخ'), [[480, 585]]],
+          [5, T('Sanitär', 'دورات المياه'), [[150, 540], [295, 545]]], [6, T('Treppenhaus', 'الدرج'), [[255, 395]]],
+          [7, T('Terrasse', 'الشرفة'), [[1020, 610]]], [8, T('Flur', 'الممر'), [[560, 385]]] ] }
     ],
     notes: T('Und so könnte das Haus innen aussehen: im Erdgeschoss der Gebetssaal, im ersten Stock der Gebetssaal der Frauen, ganz oben Unterrichtsräume und Terrasse. Tippt auf die Etagen und auf die Räume. Wichtig: Das ist eine Visualisierung, nicht der endgültige Plan.',
              'وهكذا يمكن أن يبدو المبنى من الداخل: في الطابق الأرضي قاعة الصلاة، وفي الأول قاعة صلاة النساء، وفي الأعلى القاعات الدراسية والشرفة. المسوا الطوابق والغرف. مهم: هذا تصوّر وليس المخطط النهائي.') },
@@ -312,7 +315,13 @@ window.SLIDES = [
     donate: T('Spendenkonto / IBAN oder Spenden-QR-Code', 'حساب التبرعات / IBAN أو رمز QR للتبرع'),
     holder: T('Kontoinhaber', 'صاحب الحساب'), online: T('Online spenden', 'تبرّع عبر الإنترنت'), ref: T('Verwendungszweck', 'سبب التحويل'),
     notes: T('Möge Allah euch alle belohnen. Wer das Projekt unterstützen möchte, findet hier unser Spendenkonto.',
-             'جزاكم الله جميعاً خيراً. من أراد دعم المشروع فسيجد هنا حساب التبرعات.') }
+             'جزاكم الله جميعاً خيراً. من أراد دعم المشروع فسيجد هنا حساب التبرعات.') },
+  { type: 'video', kicker: T('RUNDGANG', 'جولة'), title: T('Ein Blick in unser neues Zuhause', 'نظرة على بيتنا الجديد'),
+    src: 'assets/video/rundgang.mp4', poster: 'assets/video/rundgang-poster.jpg',
+    cap: T('Rundgang durch die Moschee · Video mit deutschem Ton', 'جولة داخل المسجد · الفيديو بصوت ألماني'),
+    play: T('Video abspielen', 'تشغيل الفيديو'),
+    notes: T('Zum Abschluss ein Rundgang durch unser zukünftiges Zuhause (ca. 3 Minuten). Auf Play drücken; das Video läuft auf Deutsch.',
+             'في الختام جولة داخل بيتنا المستقبلي (حوالي ٣ دقائق). اضغط تشغيل؛ الفيديو بصوت ألماني.') }
 ];
 
 // Oberfläche · واجهة التطبيق
