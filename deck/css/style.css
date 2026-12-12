@@ -171,3 +171,6 @@ h2 { font-size: 2.57em; color: var(--cream); margin-top: 10px; }
 .flow .ctab { padding: 14px 16px; } .flow .ctab .r { font-size: .95em; } .flow .totalbar { padding: 12px 18px; flex-direction: column; gap: 4px; text-align: center; } .flow .totalbar b { font-size: 1.5em; }
 .flow .nums li { padding: 12px 16px; gap: 14px; } .flow .nums b { width: 40px; height: 40px; } .flow .y16 { max-height: 260px; } .flow .words span { padding: 3px 16px; }
 .flow .donate { min-width: 0; width: 100%; flex-direction: column; padding: 18px; gap: 16px; } .flow .qrbox { width: 160px; height: 160px; }
+
+.qrwrap { display: flex; flex-direction: column; align-items: center; gap: 8px; } .qrwrap small { color: var(--sage); font-size: .8em; }
+.dtxt b { display: block; direction: ltr; unicode-bidi: isolate; } [dir=rtl] .dtxt b { text-align: right; }
