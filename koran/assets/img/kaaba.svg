@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="46%" r="55%">
+      <stop offset="0" stop-color="#F5CD70" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#F5CD70" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#F5CD70" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2433"/><stop offset="1" stop-color="#0e0b14"/></linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17121f"/><stop offset="1" stop-color="#07050b"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4B216"/><stop offset=".5" stop-color="#F9E19A"/><stop offset="1" stop-color="#E4B216"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5CD70" stop-opacity=".35"/><stop offset="1" stop-color="#F5CD70" stop-opacity="0"/></linearGradient>
+    <pattern id="geo" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="skewY(5)">
+      <path d="M11 2 L20 11 L11 20 L2 11 Z" fill="none" stroke="#7a5a10" stroke-width="1.2"/>
+      <circle cx="11" cy="11" r="2" fill="#7a5a10"/>
+    </pattern>
+  </defs>
+  <!-- Glanz & Strahlen -->
+  <circle cx="320" cy="290" r="290" fill="url(#glow)"/>
+  <g stroke="#F5CD70" stroke-opacity=".18" stroke-width="2">
+    <path d="M320 290 L320 10M320 290 L520 90M320 290 L620 290M320 290 L520 490M320 290 L120 90M320 290 L20 290M320 290 L120 490"/>
+  </g>
+  <!-- Boden -->
+  <ellipse cx="320" cy="520" rx="270" ry="38" fill="url(#floor)"/>
+  <ellipse cx="320" cy="520" rx="200" ry="22" fill="none" stroke="#F5CD70" stroke-opacity=".5" stroke-width="2"/>
+  <ellipse cx="320" cy="520" rx="250" ry="32" fill="none" stroke="#F5CD70" stroke-opacity=".25" stroke-width="1.5"/>
+  <!-- Würfel -->
+  <polygon points="100,200 320,230 320,500 100,470" fill="url(#front)"/>
+  <polygon points="320,230 470,190 470,460 320,500" fill="url(#side)"/>
+  <polygon points="100,200 320,230 470,190 260,162" fill="#3a3347"/>
+  <!-- Hizam (goldenes Band) -->
+  <polygon points="100,240 320,270 320,303 100,273" fill="url(#gold)"/>
+  <polygon points="320,270 470,230 470,263 320,303" fill="#b88f10"/>
+  <polygon points="100,246 320,276 320,297 100,267" fill="url(#geo)" opacity=".9"/>
+  <polygon points="320,276 470,236 470,257 320,297" fill="url(#geo)" opacity=".7"/>
+  <!-- Kalligrafie-Andeutung im Band -->
+  <g stroke="#5a410a" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9">
+    <path d="M118 258 q10 -10 20 0 t20 0 t20 0 t20 0"/><path d="M200 262 q10 -10 20 0 t20 0 t20 0 t20 0"/><path d="M282 266 q10 -10 20 0"/>
+  </g>
+  <!-- Tür -->
+  <polygon points="200,327 270,337 270,439 200,430" fill="url(#gold)"/>
+  <polygon points="210,339 260,346 260,430 210,423" fill="#8c6a12"/>
+  <polygon points="216,347 254,352 254,422 216,417" fill="#c9971a" opacity=".85"/>
+  <circle cx="248" cy="388" r="3" fill="#F9E19A"/>
+  <!-- Kanten -->
+  <g stroke="#F5CD70" stroke-opacity=".7" stroke-width="2" fill="none">
+    <path d="M100 200 L320 230 L470 190"/><path d="M320 230 L320 500"/>
+  </g>
+</svg>
