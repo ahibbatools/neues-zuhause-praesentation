@@ -19,8 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Seiten zusammenstellen (Moschee-Präsentation + Akademie unter /koran/)
+        run: |
+          mkdir -p _site/koran
+          cp -r deck/. _site/
+          cp -r koran/. _site/koran/
+          rm -f _site/koran/*.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: deck
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
