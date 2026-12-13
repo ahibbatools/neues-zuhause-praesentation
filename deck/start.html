@@ -41,21 +41,23 @@
   </div>
 </section>
 
-<section class="view" id="v3"><iframe id="f3" allow="fullscreen" title="عرض المسجد"></iframe></section>
-<section class="view" id="v4"><iframe id="f4" allow="fullscreen" title="عرض الأكاديمية"></iframe></section>
+<section class="view" id="v4"><iframe id="f4" allow="fullscreen" title="عرض المسجد"></iframe></section>
+<section class="view" id="v5"><iframe id="f5" allow="fullscreen" title="عرض الأكاديمية"></iframe></section>
 
 <div id="bar">
   <button data-n="1"><b>1</b>الخلفية</button>
   <button data-n="2"><b>2</b>رمز QR</button>
-  <button data-n="3"><b>3</b>عرض المسجد</button>
-  <button data-n="4"><b>4</b>عرض الأكاديمية</button>
+  <button data-n="3"><b>3</b>مسابقة الحفل ↗</button>
+  <button data-n="4"><b>4</b>عرض المسجد</button>
+  <button data-n="5"><b>5</b>عرض الأكاديمية</button>
 </div>
 
 <script src="js/qr.js"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
-  const SRC = { 3: 'presenter.html', 4: 'koran/presenter.html' };
+  const SRC = { 4: 'presenter.html', 5: 'koran/presenter.html' };
+  const QUIZ = 'https://tajweed.pythonanywhere.com/ahibba16/presentation';   // verbietet Einbettung (X-Frame-Options) -> eigener Tab
   let cur = 0, qrDone = false;
 
   const fs = () => { const e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
@@ -79,9 +81,10 @@
     if (cur === n) w.focus();
   }
   function sel(n) {
-    if (!(n >= 1 && n <= 4)) return;
+    if (n === 3) { window.open(QUIZ, '_blank'); return; }
+    if (!(n >= 1 && n <= 5)) return;
     cur = n;
-    for (let i = 1; i <= 4; i++) $('v' + i).classList.toggle('on', i === n);
+    for (let i = 1; i <= 5; i++) { const v = $('v' + i); if (v) v.classList.toggle('on', i === n); }
     document.querySelectorAll('#bar button').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
     if (n === 2) drawQr();
     if (SRC[n]) {
@@ -95,7 +98,7 @@
   function onKey(e) {
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[1-4]$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); sel(+e.key); }
+    if (/^[1-5]$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); sel(+e.key); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); e.stopImmediatePropagation(); toggleFs(); }
   }
 
@@ -107,7 +110,7 @@
   window.addEventListener('keydown', onKey, true);
   document.querySelectorAll('#bar button').forEach(b => b.addEventListener('click', () => sel(+b.dataset.n)));
   $('v1').addEventListener('click', fs); $('v2').addEventListener('click', fs);
-  sel(+location.hash.slice(1) || 1);
+  sel([1, 2, 4, 5].includes(+location.hash.slice(1)) ? +location.hash.slice(1) : 1);
 })();
 </script>
 </body>
