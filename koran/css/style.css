@@ -266,13 +266,13 @@ h2 { font-size: 2.57em; color: var(--cream); margin-top: 10px; }
 .ring { position: relative; width: 150px; height: 150px; margin: 0 auto; } .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 9; } .ring .bg { stroke: rgba(220,210,238,.2); } .ring .fg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: calc(var(--f) * 100) 100; animation: rg 1.3s cubic-bezier(.2,.7,.2,1) both .3s; }
 @keyframes rg { from { stroke-dasharray: 0 100; } } .slide.still .ring .fg { animation: none; }
 .ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 2.6em var(--title); color: var(--gold); } .ring small { display: none; }
-.honor { grid-template-columns: 1fr 1.25fr; align-items: center; gap: 90px; height: 100%; } .honor.withvid { grid-template-columns: .8fr 1.3fr; } .hleft { display: flex; justify-content: center; }
+.honor { grid-template-columns: 1fr 1.25fr; align-items: center; gap: 90px; height: 100%; } .honor.withvid { grid-template-columns: .9fr 1.2fr; gap: 70px; } .hleft { display: flex; justify-content: center; }
 .honor .ring { width: 400px; height: 400px; } .honor .ring b { font-size: 9em; } .honor .ring small { display: block; position: absolute; bottom: -54px; left: 0; right: 0; text-align: center; color: var(--sage); font: 600 1em var(--text); }
 .honor h2 { font-size: 3.2em; } .honor .what { font: 700 1.4em/1.35 var(--title); color: var(--gold); margin-top: 8px; } [dir=rtl] .honor .what { font-family: var(--text); } .honor .htext { margin-top: 24px; font-size: 1.1em; line-height: 1.6; color: var(--cream); max-width: 24em; }
 .honor .hextra { margin-top: 20px; padding: 16px 24px; border-inline-start: 4px solid var(--gold); background: rgba(61,39,104,.88); color: var(--sage); font-size: .95em; max-width: 26em; }
 .journey { display: flex; flex-direction: column; gap: 0; align-items: stretch; width: 460px; } .jstep { display: flex; align-items: center; gap: 22px; padding: 18px 24px; background: rgba(61,39,104,.88); border-inline-start: 5px solid var(--gold); font: 700 1.2em var(--title); position: relative; } [dir=rtl] .jstep { font-family: var(--text); }
 .jstep + .jstep { margin-top: 26px; } .jstep + .jstep::before { content: ''; position: absolute; top: -26px; inset-inline-start: 42px; width: 3px; height: 26px; background: var(--bronze); } .jstep i { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--gold); color: var(--bg); font-style: normal; }
-.hvid { display: flex; flex-direction: column; align-items: center; } .vid { background: #000; border: 2px solid var(--gold); display: block; max-width: 100%; } .vid.portrait { height: 680px; aspect-ratio: 9/16; } .vhint { display: none; text-align: center; font-size: .8em; margin-top: 6px; } .flow .vhint { display: block; }
+.hvid { display: flex; flex-direction: column; align-items: center; } .vid { background: #000; border: 2px solid var(--gold); display: block; max-width: 100%; } .vid.portrait { height: 900px; aspect-ratio: 9/16; } .vhint { display: none; text-align: center; font-size: .8em; margin-top: 6px; } .flow .vhint { display: block; }
 .sgrid { gap: 28px; margin-top: 12px; } .step3 { position: relative; padding-top: 52px; min-height: 300px; } .step3 h3 { font-size: 1.15em; line-height: 1.4; } .step3 p { font-size: .8em; }
 .bignote { margin-top: 36px; }
 /* Handy */
@@ -284,3 +284,5 @@ h2 { font-size: 2.57em; color: var(--cream); margin-top: 10px; }
 .flow .vid.portrait { height: auto; width: 70%; } .flow .journey { width: 100%; } .flow .honor h2 { font-size: 2em; } .flow .hero h1 { font-size: 2.3em; } .flow .hero .logo { width: 200px; } .flow .t-hero .center { padding: 20px; }
 
 .t-cards h2 { font-size: 2.3em; } .pcard { min-height: 0; }
+
+.kaaba { width: 640px; max-width: 100%; justify-self: center; } .kaaba img { width: 100%; display: block; } .flow .kaaba { width: 300px; }
