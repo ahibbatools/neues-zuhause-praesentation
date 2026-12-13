@@ -1,14 +1,12 @@
 (function () {
   const $ = id => document.getElementById(id), N = Deck.count;
-  const L = 'ar'; let cur = 0, main, next, t0 = 0;
+  const L = 'ar'; let cur = 0, main, t0 = 0;
   const qs = new URLSearchParams(location.search);
 
   function notes() { $('notes').innerHTML = `<div class="nt" lang="ar" dir="rtl">${SLIDES[cur].notes.ar}</div>`; }
   function go(i, animate = true) {
     cur = Math.max(0, Math.min(N - 1, i));
     main.show(cur, L, animate); useLocal();
-    next.show(Math.min(cur + 1, N - 1), L, false);
-    $('nextH').textContent = cur === N - 1 ? 'النهاية' : 'الشريحة التالية';
     $('cnt').textContent = `${cur + 1} / ${N}`;
     notes(); publish();
   }
@@ -48,7 +46,6 @@
 
   function start() {
     main = new Deck.Stage($('pmain'), { fixed: true, lang: L });
-    const pn = $('pnext'); next = new Deck.Stage(pn, { fixed: true, lang: L });
     Sync.listen(() => {}, ok => { $('live').classList.toggle('on', ok); $('liveTxt').textContent = ok ? 'الجمهور متصل' : 'جارٍ الاتصال …'; });
     go(+qs.get('s') || 0); t0 = Date.now();
     setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);

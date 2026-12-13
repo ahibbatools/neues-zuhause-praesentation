@@ -54,7 +54,7 @@
         ${head(c, L)}
         <p class="lead rv" style="--d:3">${esc(c.text[L])}</p>
       </div>
-      <div class="medal rv" style="--d:2"><span class="star"></span><span class="star s2"></span><b dir="rtl" lang="ar">${esc(c.big[L])}</b><small>${esc(c.lab[L])}</small></div>
+      <div class="kaaba rv" style="--d:2"><img src="assets/img/kaaba.svg" alt="الكعبة المشرّفة"></div>
     </div>`;
 
   R.section = (c, L) => `
