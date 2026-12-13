@@ -128,9 +128,28 @@
 
   R.video = (c, L) => `
     ${head(c, L)}
-    <div class="vidwrap rv" style="--d:2"><video class="vid" src="${c.src}" poster="${c.poster}" controls playsinline preload="none"></video></div>
+    <div class="vidwrap rv" style="--d:2"><video class="vid" poster="${c.poster}" controls playsinline preload="none" data-parts='${JSON.stringify(c.parts)}' data-size="${c.size}"></video><button class="vplay" type="button"><i>▶</i><span>${esc(c.play[L])}</span></button></div>
     <p class="soft vcap ${rv(4)}">${esc(c.cap[L])}</p>
     <p class="soft vhint">${esc(c.hint[L])}</p>`;
+
+  // Video in voller Qualität: liegt als Teile (je < 10 MB) im Repo, wird beim Tippen geladen und im Browser zusammengesetzt
+  function loadVideo(v, btn) {
+    const wrap = v.parentElement;
+    if (window.__vurl) { v.src = window.__vurl; wrap.classList.add('ready'); return v.play().catch(() => {}); }
+    if (btn.dataset.busy) return; btn.dataset.busy = 1;
+    const parts = JSON.parse(v.dataset.parts), total = +v.dataset.size, lab = btn.querySelector('span'), old = lab.textContent;
+    let got = 0; const bufs = new Array(parts.length), show = () => { lab.textContent = Math.min(99, Math.round(got / total * 100)) + ' %'; };
+    show();
+    return Promise.all(parts.map(async (u, i) => {
+      const r = await fetch(u); if (!r.ok) throw new Error(u);
+      const rd = r.body.getReader(), ch = [];
+      for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; show(); }
+      bufs[i] = new Blob(ch);
+    })).then(() => {
+      window.__vurl = URL.createObjectURL(new Blob(bufs, { type: 'video/mp4' }));
+      v.src = window.__vurl; wrap.classList.add('ready'); v.play().catch(() => {});
+    }).catch(() => { lab.textContent = old; delete btn.dataset.busy; });
+  }
 
   R.story = (c, L) => `
     <div class="two story">
@@ -272,6 +291,9 @@
       el.textContent = fmt(Math.round(to * e)); if (p < 1) requestAnimationFrame(step); };
     el.textContent = '0'; requestAnimationFrame(step);
   }
+  function wireVid(root) {
+    root.querySelectorAll('.vplay').forEach(b => { const v = b.parentElement.querySelector('video'); b.addEventListener('click', () => loadVideo(v, b)); if (window.__vurl) { v.src = window.__vurl; b.parentElement.classList.add('ready'); } });
+  }
   function wire(root) {
     root.querySelectorAll('.cu').forEach(countUp);
     root.querySelectorAll('[data-toggle]').forEach(el => el.addEventListener('click', () => el.classList.toggle('clean')));
@@ -358,6 +380,7 @@
       this.stage.innerHTML = render(i, this.L);
       const sl = this.stage.firstElementChild;
       if (!animate) sl.classList.add('still'); else wire(sl);
+      wireVid(sl);
       wireQr(sl);
       this.wrap.scrollTop = 0; this.fit();
       return this;

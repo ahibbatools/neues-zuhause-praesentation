@@ -247,11 +247,13 @@ window.SLIDES = [
 
   // 20 ── video
   { type: 'video', kicker: T('RUNDGANG', 'جولة'), title: T('Ein Blick in unser neues Zuhause', 'نظرة على بيتنا الجديد'),
-    src: 'assets/video/rundgang.mp4', poster: 'assets/video/rundgang-poster.jpg',
-    cap: T('Rundgang durch die Moschee · Video mit deutschem Ton', 'جولة داخل المسجد · الفيديو بصوت ألماني'),
-    hint: T('Zum Ansehen auf Play tippen – das Video wird erst dann geladen.', 'اضغط تشغيل للمشاهدة – لن يُحمَّل الفيديو إلا عندئذٍ.'),
-    notes: T('Zum Abschluss ein Rundgang durch unser zukünftiges Zuhause (ca. 3 Minuten). Auf Play drücken; das Video läuft auf Deutsch.',
-             'في الختام جولة داخل بيتنا المستقبلي (حوالي ٣ دقائق). اضغط تشغيل؛ الفيديو بصوت ألماني.') },
+    poster: 'assets/video/rundgang-hq-poster.jpg', size: 55260150,
+    parts: ['assets/video/rundgang-hq.part00.bin', 'assets/video/rundgang-hq.part01.bin', 'assets/video/rundgang-hq.part02.bin', 'assets/video/rundgang-hq.part03.bin', 'assets/video/rundgang-hq.part04.bin', 'assets/video/rundgang-hq.part05.bin', 'assets/video/rundgang-hq.part06.bin'],
+    play: T('Video laden & abspielen', 'تحميل الفيديو وتشغيله'),
+    cap: T('Rundgang durch die Moschee · deutscher Ton mit deutschen Untertiteln', 'جولة داخل المسجد · صوت ألماني مع ترجمة ألمانية'),
+    hint: T('Zum Ansehen auf Play tippen – das Video (ca. 55 MB, volle Qualität) wird erst dann geladen.', 'اضغط تشغيل للمشاهدة – سيُحمَّل الفيديو (٥٥ ميجابايت تقريباً، بأعلى جودة) عندئذٍ فقط.'),
+    notes: T('Zum Abschluss ein Rundgang durch unser zukünftiges Zuhause (ca. 3 Minuten, deutsch mit deutschen Untertiteln). Über „Video (lokal)“ läuft das Original direkt vom Computer.',
+             'في الختام جولة داخل بيتنا المستقبلي (حوالي ٣ دقائق، بصوت ألماني وترجمة ألمانية). من زر «Video (lokal)» يعمل الأصلي مباشرةً من الحاسوب.') },
 
   // 21 ── section
   { type: 'section',

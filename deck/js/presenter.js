@@ -13,7 +13,7 @@
   let localUrl = null;
   function useLocal() {
     const v = $('pmain').querySelector('video');
-    if (v && localUrl && v.getAttribute('src') !== localUrl) { v.src = localUrl; v.preload = 'auto'; setTimeout(sendVid, 300); }
+    if (v && localUrl && v.getAttribute('src') !== localUrl) { v.src = localUrl; v.preload = 'auto'; v.parentElement.classList.add('ready'); setTimeout(sendVid, 300); }
   }
   function sendVid() { const v = $('pmain').querySelector('video'); if (v) Sync.local({ i: cur, lang: L, vid: { playing: !v.paused, t: v.currentTime, src: localUrl } }); }
   function publish() { Sync.publish({ i: cur, lang: L }); }
@@ -68,8 +68,23 @@
   $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
   $('qrBtn').onclick = openQr; $('qrClose').onclick = () => $('qrOvl').hidden = true;
   $('qrIn').oninput = () => { try { localStorage.setItem('aud_url', $('qrIn').value.trim()); drawQr(); } catch (e) {} };
-  $('vidFile').onclick = () => $('vidIn').click();
-  $('vidIn').onchange = e => { const f = e.target.files[0]; if (!f) return; if (localUrl) URL.revokeObjectURL(localUrl); localUrl = URL.createObjectURL(f); $('vidFile').textContent = 'Video: ' + f.name.slice(0, 18); useLocal(); };
+  // „Video (lokal)“: beim ersten Mal die Datei wählen – der Browser merkt sie sich, danach lädt derselbe Knopf sie automatisch (ggf. mit einem Klick auf „Zulassen“)
+  const idb = fn => new Promise((ok, no) => { const r = indexedDB.open('alahibba-video', 1); r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => { const t = r.result.transaction('h', 'readwrite'), o = fn(t.objectStore('h')); t.oncomplete = () => ok(o.result); t.onerror = () => no(t.error); }; r.onerror = () => no(r.error); });
+  const getHandle = () => idb(s => s.get('mosque')).catch(() => null), saveHandle = h => idb(s => s.put(h, 'mosque')).catch(() => {});
+  function useFile(f) { if (localUrl) URL.revokeObjectURL(localUrl); localUrl = URL.createObjectURL(f); $('vidFile').textContent = 'Video: ' + f.name.slice(0, 18); useLocal(); }
+  $('vidFile').onclick = async () => {
+    if (!window.showOpenFilePicker) return $('vidIn').click();
+    try {
+      let h = await getHandle();
+      if (h) {
+        let p = await h.queryPermission({ mode: 'read' }); if (p !== 'granted') p = await h.requestPermission({ mode: 'read' });
+        if (p === 'granted') { try { return useFile(await h.getFile()); } catch (e) { /* Datei verschoben/gelöscht -> neu wählen */ } }
+      }
+      [h] = await showOpenFilePicker({ types: [{ description: 'Video', accept: { 'video/*': ['.mp4', '.mov', '.m4v', '.webm'] } }] });
+      await saveHandle(h); useFile(await h.getFile());
+    } catch (e) { if (e.name !== 'AbortError') $('vidIn').click(); }
+  };
+  $('vidIn').onchange = e => { const f = e.target.files[0]; if (f) useFile(f); };
   $('gridBtn').onclick = openGrid; $('fs').onclick = toggleFs;
   $('beamer').onclick = () => window.open(new URL('index.html?screen=1', location.href).href, 'alahibba-beamer', 'popup,width=1280,height=720');
   document.addEventListener('keydown', e => {
