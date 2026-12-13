@@ -28,4 +28,8 @@ Zweite Präsentation für die Alahibba Koranakademie (Zahlen, Programme, Wettbew
 
 ## Startseite für den Beamer (`start.html`)
 
-Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am oberen Rand) zwischen den Ansichten wechselt: **1** Hintergrundbild · **2** QR-Code zum Übersetzungs-Meeting (Google Meet) · **3** Jubiläumsquiz (externe Seite, öffnet in einem eigenen Tab, weil sie keine Einbettung erlaubt) · **4** Moschee-Präsentation (Präsentator) · **5** Akademie-Präsentation (Präsentator). `F` schaltet Vollbild um. Direkt per `start.html#4` öffnen.
+Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am oberen Rand) zwischen den Ansichten wechselt: **1** Hintergrundbild · **2** QR-Code zum Übersetzungs-Meeting (Google Meet) · **3** Jubiläumsquiz (externe Seite `tajweed.pythonanywhere.com`, eingebettet; öffnet in einem eigenen Tab, falls der Server die Einbettung nicht erlaubt) · **4** Moschee-Präsentation (Präsentator) · **5** Akademie-Präsentation (Präsentator). `F` schaltet Vollbild um. Direkt per `start.html#4` öffnen.
+
+### Rundgang-Video (volle Qualität)
+
+`deck/assets/video/rundgang-hq.part00…06.bin` sind die Teile (je 8 MB) des Original-Videos (1080p, 55 MB). Die Folie setzt sie beim Antippen im Browser wieder zusammen (Fortschritt in %). Im Präsentator öffnet **„Video (lokal)“** die Datei vom eigenen Computer: beim ersten Mal wählen, danach merkt sich der Browser sie und lädt sie per Knopfdruck automatisch.
