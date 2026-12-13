@@ -5,12 +5,12 @@
 const T = (de, ar) => ({ de, ar });
 
 window.SLIDES = [
-  // 1 ── Titelbild (Einladungsplakat)
+  // 1 ── cover
   { type: 'cover', img: 'cover.jpg',
     notes: T('Herzlich willkommen zur Jahreskonferenz „Mihrab & Wirkung“ – 16 Jahre Alahibba.',
              'أهلاً وسهلاً بكم في الملتقى السنوي «محراب وأثر» – ستة عشر عاماً من عمر الأحبّة.') },
 
-  // 2 ── Titel
+  // 2 ── title
   { type: 'title',
     title: T('Unser neues Zuhause', 'بيتنا الجديد'),
     sub: T('Das neue Gebäude der Al-Ahibba Moschee', 'المبنى الجديد لمسجد الأحبّة'),
@@ -19,7 +19,7 @@ window.SLIDES = [
     notes: T('Heute zeigen wir, wo die Reise hingeht: unser neues Gebäude, wie es aussehen soll, wie wir planen und wo wir finanziell stehen.',
              'اليوم نُريكم وجهة رحلتنا: مبنانا الجديد، وكيف نتصوّره، وكيف نخطّط له، وأين نقف مالياً.') },
 
-  // 2a ── Zum Einstieg: Die Hummel (neu aus der überarbeiteten PowerPoint)
+  // 3 ── story
   { type: 'story', img: 'hummel.png',
     kicker: T('ZUM EINSTIEG', 'للتمهيد'),
     title: T('Die Hummel fliegt trotzdem', 'النحلة الطنّانة تطير رغم ذلك'),
@@ -36,7 +36,7 @@ window.SLIDES = [
     notes: T('Kennt ihr die Geschichte von der Hummel? Man erzählt sich, dass sie nach den Regeln der Physik eigentlich gar nicht fliegen könnte – zu schwerer Körper, zu kleine Flügel. Aber die Hummel weiß davon nichts. Sie schlägt mit den Flügeln und fliegt trotzdem.',
              'هل تعرفون قصة النحلة الطنّانة؟ يُقال إنها بحسب قوانين الفيزياء لا يُفترض أن تطير أصلاً – جسم ثقيل وجناحان صغيران. لكنها لا تعلم بذلك. فترفرف بجناحيها وتطير رغم ذلك.') },
 
-  // 2b ── Und wir? Die Hummel und unsere Gemeinde
+  // 4 ── compare
   { type: 'compare',
     kicker: T('UND WIR?', 'ونحن؟'),
     title: T('Unser Projekt ist wie die Hummel', 'مشروعنا مثل النحلة الطنّانة'),
@@ -52,60 +52,7 @@ window.SLIDES = [
     notes: T('Genau wie die Hummel: Auf dem Papier ist unser Projekt eigentlich zu groß für uns. Aber wir haben schon so viel geschafft – das Gebäude ist gekauft. Wir schlagen weiter mit den Flügeln, und den Rest legen wir in Allahs Hände. Wer auf Allah vertraut, dem genügt Er.',
              'تماماً مثل النحلة: على الورق مشروعنا أكبر منا. لكننا أنجزنا الكثير – المبنى مُشترى. سنواصل الرفرفة ونترك الباقي بيد الله. ومن يتوكل على الله فهو حسبه.') },
 
-  // 2b ── Alahibba in Zahlen (Quelle: alahibba.de/de/donation)
-  { type: 'numbers',
-    kicker: T('ALAHIBBA IN ZAHLEN', 'الأحبّة بالأرقام'),
-    title: T('Eine lebendige Gemeinde', 'جماعة نابضة بالحياة'),
-    stats: [
-      { v: 2010, plain: true, h: T('Gegründet', 'تأسّس'), p: T('als gemeinnütziger Verein', 'كجمعية غير ربحية') },
-      { v: 400, pre: T('bis zu', 'حتى'), h: T('Besucher', 'مصلٍّ'), p: T('beim Freitagsgebet', 'في صلاة الجمعة') },
-      { v: 287, h: T('Mitglieder', 'عضواً'), p: T('aktive Vereinsmitglieder', 'نشطاً في الجمعية') },
-      { v: 120, h: T('Schüler:innen', 'طالب وطالبة'), p: T('besuchen jährlich unsere Akademien', 'يلتحقون سنوياً بأكاديمياتنا') }
-    ],
-    items: [T('Freitagsgebet auf Deutsch und Arabisch', 'خطبة وصلاة الجمعة بالألمانية والعربية'), T('Tarawih und Qiyam im Ramadan', 'التراويح والقيام في رمضان'),
-            T('Vorträge, Konferenzen, Kurse und Feste', 'محاضرات ومؤتمرات ودورات واحتفالات'), T('Unterricht mit Simultanübersetzung', 'دروس بترجمة فورية لغير الناطقين بالعربية')],
-    notes: T('Bevor wir über das Gebäude sprechen: Das ist die Gemeinde, für die wir bauen. Seit 2010 gewachsen, mit bis zu 400 Betenden am Freitag, 287 aktiven Mitgliedern und 120 Schülerinnen und Schülern in unseren Akademien.',
-             'قبل أن نتحدث عن المبنى: هذه هي الجماعة التي نبني من أجلها. نمَت منذ عام 2010، ويحضر الجمعة حتى 400 مصلٍّ، ولدينا 287 عضواً نشطاً و120 طالباً وطالبة في أكاديمياتنا.') },
-
-  // 3 ── Highlight: Fläche
-  { type: 'area',
-    kicker: T('DAS HIGHLIGHT', 'الأبرز'),
-    title: T('Mehr Fläche, mehr Möglichkeiten', 'مساحة أكبر وفرص أوسع'),
-    before: T('Bisher', 'حتى الآن'), after: T('Neues Gebäude', 'المبنى الجديد'),
-    from: 610, to: 780, diff: 170, approx: T('ca.', 'حوالي'), unit: T('m²', 'م²'),
-    text: T('Rund 28 % mehr Platz für Gebet, Bildung, Familien und Jugend – und einer der Hauptgründe, warum die Baukosten steigen.',
-            'نحو 28٪ مساحة إضافية للصلاة والتعليم والأسر والشباب، وهي من أهم أسباب ارتفاع تكاليف البناء.'),
-    notes: T('Das ist unser Highlight: Wir wachsen von 610 auf rund 780 Quadratmeter. 170 Quadratmeter mehr Raum für unsere Gemeinde. Natürlich bedeutet die Erweiterung auch höhere Kosten – dazu später mehr.',
-             'هذا هو الأبرز: ننتقل من 610 إلى نحو 780 متراً مربعاً، أي 170 متراً مربعاً إضافية لجماعتنا. وطبعاً تعني التوسعة تكاليف أعلى، وسنعود إلى ذلك لاحقاً.') },
-
-  // 4 ── Vision (Foto)
-  { type: 'photo', img: 'vision.jpg', pos: 'center',
-    kicker: T('ENTWURF · UNSERE VISION', 'تصميم أوّلي · رؤيتنا'),
-    title: T('So soll unsere Moschee aussehen', 'هكذا نتخيّل مسجدنا'),
-    text: T('Modern, schön und einladend – ein Ort, an dem sich jeder willkommen fühlt.',
-            'عصري وجميل ومُرحِّب، مكان يشعر فيه كل إنسان بأنه مرحَّب به.'),
-    notes: T('Das ist unsere Vision vom neuen Gebäude. Wie viel davon wir umsetzen können, hängt von den finanziellen Möglichkeiten ab – und damit auch von eurer Unterstützung.',
-             'هذه رؤيتنا للمبنى الجديد. وما نستطيع تنفيذه منها يتوقف على إمكاناتنا المالية، وبالتالي على دعمكم.') },
-
-  // 5 ── Seitenansicht
-  { type: 'photo', img: 'side.jpg', pos: 'center',
-    kicker: T('ENTWURF · SEITENANSICHT', 'تصميم أوّلي · منظر جانبي'),
-    title: T('Offen, hell und gut erreichbar', 'مفتوح ومضيء وسهل الوصول'),
-    text: T('Im Erdgeschoss der Speiseraum mit Zugang zur Terrasse.',
-            'في الطابق الأرضي قاعة الطعام مع منفذ إلى الشرفة.'),
-    notes: T('Hier die Seitenansicht. Unten seht ihr den Speiseraum, in dem wir gemeinsam Iftar machen und feiern können.',
-             'هذا هو المنظر الجانبي. في الأسفل ترون قاعة الطعام التي سنفطر فيها ونحتفل معاً.') },
-
-  // 6 ── Mihrab
-  { type: 'photo', img: 'mihrab.jpg', pos: 'center', badge: T('8 × 5 m', '8 × 5 م'),
-    kicker: T('ENTWURF · MIHRAB & WIRKUNG', 'تصميم أوّلي · محراب وأثر'),
-    title: T('Das Herz unseres Gebetsraums', 'قلب مصلّانا'),
-    text: T('Die Gebetswand mit Mihrab und Minbar – ein würdiger Ort für das tägliche Gebet und das Freitagsgebet.',
-            'جدار القبلة مع المحراب والمنبر، مكان يليق بالصلاة اليومية وصلاة الجمعة.'),
-    notes: T('Passend zum Motto unserer Konferenz, „Mihrab & Wirkung“: So stellen wir uns die Gebetswand vor, acht Meter breit und fünf Meter hoch.',
-             'وانسجاماً مع شعار ملتقانا «محراب وأثر»، هكذا نتصوّر جدار القبلة: بعرض ثمانية أمتار وارتفاع خمسة أمتار.') },
-
-  // 7 ── Räume
+  // 5 ── rooms
   { type: 'rooms',
     kicker: T('WAS ENTSTEHT', 'ما الذي سيُبنى'),
     title: T('Räume für die ganze Gemeinschaft', 'مساحات للمجتمع كله'),
@@ -121,7 +68,18 @@ window.SLIDES = [
     notes: T('Ein Gebäude für alle: Männer, Frauen, Kinder, Jugendliche und Familien finden hier ihren Platz.',
              'مبنى للجميع: الرجال والنساء والأطفال والشباب والأسر، لكلٍّ منهم هنا مكانه.') },
 
-  // 7b ── Grundrisse (Quelle: campaign.alahibba.de)
+  // 6 ── area
+  { type: 'area',
+    kicker: T('DAS HIGHLIGHT', 'الأبرز'),
+    title: T('Mehr Fläche, mehr Möglichkeiten', 'مساحة أكبر وفرص أوسع'),
+    before: T('Bisher', 'حتى الآن'), after: T('Neues Gebäude', 'المبنى الجديد'),
+    from: 610, to: 780, diff: 170, approx: T('ca.', 'حوالي'), unit: T('m²', 'م²'),
+    text: T('Rund 28 % mehr Platz für Gebet, Bildung, Familien und Jugend – und einer der Hauptgründe, warum die Baukosten steigen.',
+            'نحو 28٪ مساحة إضافية للصلاة والتعليم والأسر والشباب، وهي من أهم أسباب ارتفاع تكاليف البناء.'),
+    notes: T('Das ist unser Highlight: Wir wachsen von 610 auf rund 780 Quadratmeter. 170 Quadratmeter mehr Raum für unsere Gemeinde. Natürlich bedeutet die Erweiterung auch höhere Kosten – dazu später mehr.',
+             'هذا هو الأبرز: ننتقل من 610 إلى نحو 780 متراً مربعاً، أي 170 متراً مربعاً إضافية لجماعتنا. وطبعاً تعني التوسعة تكاليف أعلى، وسنعود إلى ذلك لاحقاً.') },
+
+  // 7 ── floors
   { type: 'floors',
     kicker: T('GRUNDRISSE', 'مخططات الطوابق'),
     title: T('Drei Etagen, viele Möglichkeiten', 'ثلاثة طوابق وإمكانات كثيرة'),
@@ -148,7 +106,7 @@ window.SLIDES = [
     notes: T('Und so könnte das Haus innen aussehen: im Erdgeschoss der Gebetssaal, im ersten Stock der Gebetssaal der Frauen, ganz oben Unterrichtsräume und Terrasse. Tippt auf die Etagen und auf die Räume. Wichtig: Das ist eine Visualisierung, nicht der endgültige Plan.',
              'وهكذا يمكن أن يبدو المبنى من الداخل: في الطابق الأرضي قاعة الصلاة، وفي الأول قاعة صلاة النساء، وفي الأعلى القاعات الدراسية والشرفة. المسوا الطوابق والغرف. مهم: هذا تصوّر وليس المخطط النهائي.') },
 
-  // 8–12 ── Beispielbilder
+  // 8 ── feature
   { type: 'feature', img: 'women.jpg', tag: T('BEISPIELBILD', 'صورة توضيحية'),
     kicker: T('FRAUENBEREICH · CA. 180 M²', 'قسم النساء · حوالي 180 م²'),
     title: T('Ein eigener Raum für Frauen', 'مساحة خاصة بالنساء'),
@@ -156,6 +114,8 @@ window.SLIDES = [
     bullets: [T('Separater Eingang', 'مدخل منفصل'), T('Kleine Teeküche', 'مطبخ شاي صغير'), T('Eigener Waschbereich', 'مكان وضوء خاص')],
     notes: T('Unsere Schwestern bekommen einen eigenen Bereich von rund 180 Quadratmetern: mit eigenem Eingang, Teeküche und Waschbereich – für Gebet, Unterricht und Begegnung.',
              'لأخواتنا قسم خاص بمساحة نحو 180 متراً مربعاً: بمدخل خاص ومطبخ شاي ومكان وضوء، للصلاة والتعلّم واللقاء.') },
+
+  // 9 ── feature
   { type: 'feature', img: 'school.jpg', tag: T('BEISPIELBILD', 'صورة توضيحية'),
     kicker: T('BILDUNG', 'التعليم'),
     title: T('Fünf moderne Unterrichtsräume', 'خمس قاعات دراسية حديثة'),
@@ -163,6 +123,8 @@ window.SLIDES = [
     bullets: [T('Digitale Tafeln', 'سبّورات رقمية'), T('Koran- und Arabischunterricht', 'دروس القرآن واللغة العربية'), T('Islamische Bildung für alle Altersgruppen', 'تعليم إسلامي لجميع الأعمار')],
     notes: T('Fünf Klassenzimmer, modern ausgestattet, zum Beispiel mit digitalen Tafeln. So wird Lernen für unsere Kinder und Erwachsenen anschaulich und zeitgemäß.',
              'خمس قاعات دراسية بتجهيزات حديثة، مثل السبّورات الرقمية. وهكذا يصبح التعلّم لأطفالنا وكبارنا أوضح وأقرب إلى العصر.') },
+
+  // 10 ── feature
   { type: 'feature', img: 'youth.jpg', tag: T('BEISPIELBILD', 'صورة توضيحية'),
     kicker: T('JUGEND', 'الشباب'),
     title: T('Ein Raum für unsere Jugend', 'مكان لشبابنا'),
@@ -170,6 +132,8 @@ window.SLIDES = [
     bullets: [T('Begegnung und Gemeinschaft', 'لقاء وجماعة'), T('Freizeit und gemeinsame Aktivitäten', 'أوقات فراغ وأنشطة مشتركة'), T('Orientierung und Jugendarbeit', 'توجيه وعمل شبابي')],
     notes: T('Unsere Jugendlichen brauchen einen Ort, an dem sie sich wohlfühlen – zum Treffen, Spielen und Lernen.',
              'شبابنا يحتاجون إلى مكان يشعرون فيه بالراحة، للقاء واللعب والتعلّم.') },
+
+  // 11 ── feature
   { type: 'feature', img: 'kids.jpg', tag: T('BEISPIELBILD', 'صورة توضيحية'),
     kicker: T('KINDER', 'الأطفال'),
     title: T('Platz für die Kleinsten', 'مكان لأصغرنا'),
@@ -177,6 +141,8 @@ window.SLIDES = [
     bullets: [T('Mehrzweckraum mit Spielmöglichkeiten', 'غرفة متعددة الأغراض مع أماكن للعب'), T('Eigener Krabbelraum für Kleinkinder', 'غرفة خاصة لزحف الأطفال الصغار'), T('Eltern können in Ruhe beten und lernen', 'يستطيع الأهل الصلاة والتعلّم بطمأنينة')],
     notes: T('Auch an die Kleinsten ist gedacht: ein Spielraum und ein eigener Krabbelraum. So können Eltern in Ruhe beten und am Unterricht teilnehmen.',
              'فكّرنا أيضاً بالصغار: غرفة للعب وغرفة خاصة للزحف، ليصلّي الأهل ويحضروا الدروس بطمأنينة.') },
+
+  // 12 ── feature
   { type: 'feature', img: 'kitchen.jpg', tag: T('BEISPIELBILD', 'صورة توضيحية'),
     kicker: T('GEMEINSCHAFT', 'المجتمع'),
     title: T('Küche und Speiseraum', 'المطبخ وقاعة الطعام'),
@@ -185,7 +151,7 @@ window.SLIDES = [
     notes: T('Eine große, professionelle Küche und ein Speiseraum mit Terrasse – für unsere gemeinsamen Iftars, Feste und Begegnungen.',
              'مطبخ كبير واحترافي وقاعة طعام مع شرفة، لإفطاراتنا وأفراحنا ولقاءاتنا المشتركة.') },
 
-  // 13 ── Klima
+  // 13 ── cards4
   { type: 'cards4',
     kicker: T('KLIMATISIERUNG & DÄMMUNG · CA. 100.000 €', 'التكييف والعزل · حوالي 100.000 €'),
     title: T('Ein Wohlfühlklima für alle', 'أجواء مريحة للجميع'),
@@ -198,7 +164,34 @@ window.SLIDES = [
     notes: T('Klimatisierung und Dämmung sind keine Extras. Sie sorgen dafür, dass es unseren Kindern im Winter nicht kalt und im Sommer nicht zu heiß wird, dass das Gebet angenehm ist – und dass wir energetisch gut dastehen.',
              'التكييف والعزل ليسا من الكماليات. بهما لا يبرد أطفالنا شتاءً ولا يحرّ عليهم صيفاً، وتكون الصلاة مريحة، ونكون في وضع جيد من حيث الطاقة.') },
 
-  // 14 ── Team
+  // 14 ── photo
+  { type: 'photo', img: 'vision.jpg', pos: 'center',
+    kicker: T('ENTWURF · UNSERE VISION', 'تصميم أوّلي · رؤيتنا'),
+    title: T('So soll unsere Moschee aussehen', 'هكذا نتخيّل مسجدنا'),
+    text: T('Modern, schön und einladend – ein Ort, an dem sich jeder willkommen fühlt.',
+            'عصري وجميل ومُرحِّب، مكان يشعر فيه كل إنسان بأنه مرحَّب به.'),
+    notes: T('Das ist unsere Vision vom neuen Gebäude. Wie viel davon wir umsetzen können, hängt von den finanziellen Möglichkeiten ab – und damit auch von eurer Unterstützung.',
+             'هذه رؤيتنا للمبنى الجديد. وما نستطيع تنفيذه منها يتوقف على إمكاناتنا المالية، وبالتالي على دعمكم.') },
+
+  // 15 ── photo
+  { type: 'photo', img: 'side.jpg', pos: 'center',
+    kicker: T('ENTWURF · SEITENANSICHT', 'تصميم أوّلي · منظر جانبي'),
+    title: T('Offen, hell und gut erreichbar', 'مفتوح ومضيء وسهل الوصول'),
+    text: T('Im Erdgeschoss der Speiseraum mit Zugang zur Terrasse.',
+            'في الطابق الأرضي قاعة الطعام مع منفذ إلى الشرفة.'),
+    notes: T('Hier die Seitenansicht. Unten seht ihr den Speiseraum, in dem wir gemeinsam Iftar machen und feiern können.',
+             'هذا هو المنظر الجانبي. في الأسفل ترون قاعة الطعام التي سنفطر فيها ونحتفل معاً.') },
+
+  // 16 ── photo
+  { type: 'photo', img: 'mihrab.jpg', pos: 'center', badge: T('8 × 5 m', '8 × 5 م'),
+    kicker: T('ENTWURF · MIHRAB & WIRKUNG', 'تصميم أوّلي · محراب وأثر'),
+    title: T('Das Herz unseres Gebetsraums', 'قلب مصلّانا'),
+    text: T('Die Gebetswand mit Mihrab und Minbar – ein würdiger Ort für das tägliche Gebet und das Freitagsgebet.',
+            'جدار القبلة مع المحراب والمنبر، مكان يليق بالصلاة اليومية وصلاة الجمعة.'),
+    notes: T('Passend zum Motto unserer Konferenz, „Mihrab & Wirkung“: So stellen wir uns die Gebetswand vor, acht Meter breit und fünf Meter hoch.',
+             'وانسجاماً مع شعار ملتقانا «محراب وأثر»، هكذا نتصوّر جدار القبلة: بعرض ثمانية أمتار وارتفاع خمسة أمتار.') },
+
+  // 17 ── team
   { type: 'team',
     kicker: T('SORGFÄLTIGE PLANUNG', 'تخطيط دقيق'),
     title: T('Ein großes Team von Fachleuten', 'فريق كبير من المختصين'),
@@ -212,7 +205,7 @@ window.SLIDES = [
     notes: T('Warum dauert das so lange? Weil wir sehr genau planen – mit Fachleuten für Architektur, Ingenieurwesen, Elektrik, Klimatechnik, Sanitär, Trockenbau und Brandschutz. Jeder Bereich wird bis ins Detail durchdacht.',
              'لماذا يستغرق الأمر وقتاً طويلاً؟ لأننا نخطّط بدقة كبيرة مع مختصين في العمارة والهندسة والكهرباء وتقنيات التكييف والسباكة والبناء الجاف والحماية من الحرائق. وكل مجال يُدرس حتى أدق تفاصيله.') },
 
-  // 15 ── Zeitplan
+  // 18 ── timeline
   { type: 'timeline',
     kicker: T('DER ZEITPLAN', 'الجدول الزمني'),
     title: T('Stufe für Stufe ins neue Zuhause', 'خطوة بخطوة نحو بيتنا الجديد'),
@@ -228,7 +221,7 @@ window.SLIDES = [
     notes: T('Jede Stufe baut auf der vorherigen auf. Die gründliche Planung kostet Zeit – aber sie kommt uns auch entgegen, denn wir brauchen noch mehr Mittel, bevor der Umbau starten kann.',
              'كل مرحلة تبنى على سابقتها. التخطيط الدقيق يستغرق وقتاً، لكنه يخدمنا أيضاً، فنحن نحتاج إلى مزيد من الأموال قبل أن يبدأ التحويل.') },
 
-  // 2c ── Karte
+  // 19 ── map
   { type: 'map',
     kicker: T('DER NEUE STANDORT', 'الموقع الجديد'),
     title: T('Augustin-Rösch-Straße 25', 'Augustin-Rösch-Straße 25'),
@@ -252,7 +245,7 @@ window.SLIDES = [
     notes: T('Hier steht unser neues Zuhause: Augustin-Rösch-Straße 25 in München. Mit der U2 bis Dülferstraße, Harthof oder Am Hart, oder mit dem Bus bis Augustin-Rösch-Straße. Tippt auf die Haltestellen, dann zoomt die Karte dorthin.',
              'هنا بيتنا الجديد: Augustin-Rösch-Straße 25 في ميونخ. بالمترو U2 حتى Dülferstraße أو Harthof أو Am Hart، أو بالحافلة حتى Augustin-Rösch-Straße. المسوا المحطات لتقترب الخريطة منها.') },
 
-  // 2d ── Rundgang-Video
+  // 20 ── video
   { type: 'video', kicker: T('RUNDGANG', 'جولة'), title: T('Ein Blick in unser neues Zuhause', 'نظرة على بيتنا الجديد'),
     src: 'assets/video/rundgang.mp4', poster: 'assets/video/rundgang-poster.jpg',
     cap: T('Rundgang durch die Moschee · Video mit deutschem Ton', 'جولة داخل المسجد · الفيديو بصوت ألماني'),
@@ -260,7 +253,7 @@ window.SLIDES = [
     notes: T('Zum Abschluss ein Rundgang durch unser zukünftiges Zuhause (ca. 3 Minuten). Auf Play drücken; das Video läuft auf Deutsch.',
              'في الختام جولة داخل بيتنا المستقبلي (حوالي ٣ دقائق). اضغط تشغيل؛ الفيديو بصوت ألماني.') },
 
-  // 16 ── Teil 2
+  // 21 ── section
   { type: 'section',
     kicker: T('TEIL 2', 'الجزء الثاني'),
     title: T('Die finanzielle Situation', 'الوضع المالي'),
@@ -269,7 +262,7 @@ window.SLIDES = [
     notes: T('Jetzt kommen wir zu den Zahlen. Wir möchten euch offen zeigen, wo wir stehen.',
              'ننتقل الآن إلى الأرقام. نريد أن نريكم بصراحة أين نقف.') },
 
-  // 17 ── Finanzen 1
+  // 22 ── funds
   { type: 'funds',
     kicker: T('FINANZEN · 1', 'المالية · 1'),
     title: T('Aktuell vorhandene Mittel', 'الأموال المتوفرة حالياً'),
@@ -285,7 +278,7 @@ window.SLIDES = [
     notes: T('Wichtig: Der Kredit der KT Bank ist eine Finanzierung, kein Guthaben. Und die zugesagten Spenden zählen wir erst, wenn sie eingegangen sind.',
              'مهم: قرض بنك KT تمويل وليس رصيداً. والتبرعات الموعودة لا نحتسبها إلا بعد وصولها.') },
 
-  // 18 ── Finanzen 2
+  // 23 ── paid
   { type: 'paid',
     kicker: T('FINANZEN · 2', 'المالية · 2'),
     title: T('Bereits geleistete Zahlungen', 'المدفوعات المنجزة'),
@@ -297,7 +290,7 @@ window.SLIDES = [
     notes: T('Fast eine Million Euro haben wir bereits gemeinsam aufgebracht und bezahlt. Alhamdulillah.',
              'جمعنا ودفعنا معاً ما يقارب المليون يورو. الحمد لله.') },
 
-  // 19 ── Finanzen 3
+  // 24 ── build
   { type: 'build',
     kicker: T('FINANZEN · 3', 'المالية · 3'),
     title: T('Was der Umbau kostet', 'كم تبلغ تكلفة التحويل'),
@@ -310,7 +303,7 @@ window.SLIDES = [
     notes: T('Hier sieht man, wie sich die Baukosten aufbauen: der Umbau, dann Klima und Dämmung, dann die Erweiterung – zusammen rund 520.000 Euro. Fenster und Einrichtung sind darin noch nicht enthalten.',
              'هنا نرى كيف تتكوّن تكاليف البناء: التحويل، ثم التكييف والعزل، ثم التوسعة، والمجموع نحو 520.000 يورو. النوافذ والأثاث غير مشمولة فيها بعد.') },
 
-  // 20 ── Finanzen 4
+  // 25 ── costs
   { type: 'costs',
     kicker: T('FINANZEN · 4', 'المالية · 4'),
     title: T('Die bisher bekannten Projektkosten', 'تكاليف المشروع المعروفة حتى الآن'),
@@ -326,7 +319,7 @@ window.SLIDES = [
     notes: T('Die 3,01 Millionen Euro sind ein vorläufiger Stand. Fenster, Einrichtung und weitere Nebenkosten kommen noch dazu.',
              'مبلغ 3,01 مليون يورو حصيلة مبدئية. والنوافذ والأثاث وتكاليف جانبية أخرى ستُضاف إليه.') },
 
-  // 21 ── Herausforderung
+  // 26 ── challenge
   { type: 'challenge',
     kicker: T('DIE HERAUSFORDERUNG', 'التحدّي'),
     title: T('Unsere gemeinsame Aufgabe', 'مهمتنا المشتركة'),
@@ -337,7 +330,7 @@ window.SLIDES = [
     notes: T('Jeder Beitrag zählt, ob groß oder klein. Gemeinsam schaffen wir das, in sha Allah.',
              'كل مساهمة لها قيمتها، كبيرة كانت أم صغيرة. وسنُنجز ذلك معاً بإذن الله.') },
 
-  // 22 ── Vision
+  // 27 ── vision
   { type: 'vision',
     kicker: T('UNSERE VISION', 'رؤيتنا'),
     title: T('Mehr als eine Moschee', 'أكثر من مسجد'),
@@ -348,7 +341,7 @@ window.SLIDES = [
     notes: T('Unsere Vision: eine moderne, schöne, komfortable und nützliche Moschee – für Kinder, Erwachsene, für alle. Jeder, der hereinkommt, soll sich wohlfühlen. Was wir heute aufbauen, dient auch den kommenden Generationen.',
              'رؤيتنا: مسجد عصري وجميل ومريح ونافع، للأطفال والكبار وللجميع. وكل من يدخله يجب أن يشعر بالراحة. وما نبنيه اليوم يخدم الأجيال القادمة أيضاً.') },
 
-  // 23 ── Schluss
+  // 28 ── closing
   { type: 'closing',
     title: T('Unsere Zukunft beginnt jetzt!', 'مستقبلنا يبدأ الآن!'),
     dua: T('جزاكم الله خيراً', 'جزاكم الله خيراً'),
