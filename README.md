@@ -1,11 +1,11 @@
 # Unser neues Zuhause · بيتنا الجديد
 
-Interaktive Präsentation der Al-Ahibba Moschee (Jahreskonferenz „Mihrab & Wirkung“, 13.12.2026) – 29 Folien (u. a. Hummel-Einstieg, Zahlen, interaktive Karte, Grundrisse, Rundgang-Video), **Deutsch + Arabisch**, im Look der Original-PowerPoint.
+Interaktive Präsentation der Al-Ahibba Moschee (Jahreskonferenz „Mihrab & Wirkung“, 13.12.2026) – 28 Folien (u. a. Hummel-Einstieg, Zahlen, interaktive Karte, Grundrisse, Rundgang-Video), **Deutsch + Arabisch**, im Look der Original-PowerPoint.
 
 ## Seiten
 | Datei | Wer | Zweck |
 | --- | --- | --- |
-| `deck/presenter.html` | Vortragende:r | Sprache wählen (DE/AR), Folien steuern, Notizen in beiden Sprachen, nächste Folie, Übersicht (G), QR-Code (Q), Vollbild (F), Beamer-Fenster |
+| `deck/presenter.html` | Vortragende:r | Sprache wählen (DE/AR), Folien steuern (Leiste oben erscheint bei Mausannäherung), Übersicht (G), QR-Code (Q), Vollbild (F), Beamer-Fenster |
 | `deck/index.html` | Publikum (QR-Code) | Fragt die Sprache ab, zeigt dann jede Folie live in der gewählten Sprache; mit „Zurück zum Vortrag“-Knopf |
 | `deck/index.html?screen=1` | Beamer | Nur die Folie, folgt dem Vortrag in der Sprache des Vortragenden |
 
