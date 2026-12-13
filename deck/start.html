@@ -28,6 +28,7 @@
   #bar button { display: flex; align-items: center; gap: 10px; background: transparent; color: #f7f0de; border: 1px solid rgba(227,185,87,.5); padding: 0 16px; height: 34px; font-family: inherit; font-weight: 600; font-size: 16px; cursor: pointer; }
   #bar button b { background: #E3B957; color: #07170E; min-width: 24px; height: 24px; display: grid; place-items: center; font-size: 15px; }
   #bar button.on, #bar button:hover { background: #E3B957; color: #07170E; } #bar button.on b, #bar button:hover b { background: #07170E; color: #E3B957; }
+  #hot { display: none; position: fixed; top: 0; left: 0; right: 0; height: 14px; z-index: 60; } body.q #hot { display: block; }
 </style>
 </head>
 <body>
@@ -41,13 +42,15 @@
   </div>
 </section>
 
+<section class="view" id="v3"><iframe id="f3" allow="fullscreen" title="مسابقة الحفل"></iframe></section>
 <section class="view" id="v4"><iframe id="f4" allow="fullscreen" title="عرض المسجد"></iframe></section>
 <section class="view" id="v5"><iframe id="f5" allow="fullscreen" title="عرض الأكاديمية"></iframe></section>
 
+<div id="hot"></div>
 <div id="bar">
   <button data-n="1"><b>1</b>الخلفية</button>
   <button data-n="2"><b>2</b>رمز QR</button>
-  <button data-n="3"><b>3</b>مسابقة الحفل ↗</button>
+  <button data-n="3"><b>3</b>مسابقة الحفل</button>
   <button data-n="4"><b>4</b>عرض المسجد</button>
   <button data-n="5"><b>5</b>عرض الأكاديمية</button>
 </div>
@@ -57,7 +60,10 @@
 (function () {
   const $ = id => document.getElementById(id);
   const SRC = { 4: 'presenter.html', 5: 'koran/presenter.html' };
-  const QUIZ = 'https://tajweed.pythonanywhere.com/ahibba16/presentation';   // verbietet Einbettung (X-Frame-Options) -> eigener Tab
+  const QUIZ = 'https://tajweed.pythonanywhere.com/ahibba16/presentation';
+  // Die Quiz-Seite meldet per postMessage, dass sie eingebettet läuft; sonst (Server noch nicht freigegeben) öffnet sie in einem eigenen Tab
+  let quizMode = 'unknown', quizTimer = null, before = 1;
+  window.addEventListener('message', e => { if (e.origin === 'https://tajweed.pythonanywhere.com' && e.data === 'quiz-ready') { quizMode = 'embed'; clearTimeout(quizTimer); } });
   let cur = 0, qrDone = false;
 
   const fs = () => { const e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
@@ -81,12 +87,22 @@
     if (cur === n) w.focus();
   }
   function sel(n) {
-    if (n === 3) { window.open(QUIZ, '_blank'); return; }
+    if (n === 3 && quizMode === 'tab') { window.open(QUIZ, '_blank'); return; }
+    if (n !== 3) before = n;
     if (!(n >= 1 && n <= 5)) return;
     cur = n;
     for (let i = 1; i <= 5; i++) { const v = $('v' + i); if (v) v.classList.toggle('on', i === n); }
     document.querySelectorAll('#bar button').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
+    document.body.classList.toggle('q', n === 3);
     if (n === 2) drawQr();
+    if (n === 3) {
+      const f = $('f3');
+      if (!f.getAttribute('src')) {
+        f.src = QUIZ;
+        quizTimer = setTimeout(() => { if (quizMode !== 'embed') { quizMode = 'tab'; f.removeAttribute('src'); sel(before); window.open(QUIZ, '_blank'); } }, 3500);
+      }
+      window.focus();
+    } else
     if (SRC[n]) {
       const f = $('f' + n);
       if (!f.getAttribute('src')) { f.addEventListener('load', () => hook(f, n)); f.src = SRC[n]; }
@@ -109,8 +125,11 @@
   window.addEventListener('mousemove', mv);
   window.addEventListener('keydown', onKey, true);
   document.querySelectorAll('#bar button').forEach(b => b.addEventListener('click', () => sel(+b.dataset.n)));
+  bar.addEventListener('mouseleave', () => hideBar(400));
+  $('hot').addEventListener('mouseenter', showBar);
+  window.addEventListener('blur', () => setTimeout(() => { const a = document.activeElement; if (cur === 3 && a && a.tagName === 'IFRAME') a.blur(); }, 0));   // Tasten bleiben bei dieser Seite, auch nach Klick ins Quiz
   $('v1').addEventListener('click', fs); $('v2').addEventListener('click', fs);
-  sel([1, 2, 4, 5].includes(+location.hash.slice(1)) ? +location.hash.slice(1) : 1);
+  sel(+location.hash.slice(1) >= 1 && +location.hash.slice(1) <= 5 ? +location.hash.slice(1) : 1);
 })();
 </script>
 </body>
