@@ -102,11 +102,12 @@ window.SLIDES = [
       { name: T('Hussein Qatamesh', 'حسين قطامش'), what: T('Den gesamten Koran abgeschlossen', 'ختم القرآن كاملاً'), f: 1 },
       { name: T('Bilal Shaaban', 'بلال شعبان'), what: T('Die Hälfte des Korans gelernt', 'حفظ نصف القرآن'), f: .5 },
       { name: T('Yusuf Abdelrahim', 'يوسف عبدالرحيم'), what: T('Ein Viertel des Korans gelernt', 'حفظ ربع القرآن'), f: .25 },
+      { name: T('Leen Hamad', 'لين حمد'), what: T('Fünf Dschuz des Korans gelernt', 'حفظ ٥ أجزاء من القرآن'), f: 5 / 30, ic: '٥' },
       { name: T('Mohammed Abu Warda', 'محمد أبو وردة'), what: T('Von den Buchstaben zum Lesen und Auswendiglernen', 'من الحروف إلى القراءة والحفظ'), f: 0, ic: '★' },
       { name: T('Valentin', 'ڤالنتين'), what: T('Von den Buchstaben zu den kleinen Suren', 'من الحروف إلى السور الصغيرة'), f: 0, ic: '★' }
     ],
-    notes: T('Fünf Schüler ehren wir heute: Hussein Qatamesh, Bilal Shaaban, Yusuf Abdelrahim, Mohammed Abu Warda und Valentin.',
-             'نكرّم اليوم خمسة طلاب: حسين قطامش، وبلال شعبان، ويوسف عبدالرحيم، ومحمد أبو وردة، وڤالنتين.') },
+    notes: T('Sechs Schüler ehren wir heute: Hussein Qatamesh, Bilal Shaaban, Yusuf Abdelrahim, Leen Hamad, Mohammed Abu Warda und Valentin.',
+             'نكرّم اليوم ستة طلاب: حسين قطامش، وبلال شعبان، ويوسف عبدالرحيم، ولين حمد، ومحمد أبو وردة، وڤالنتين.') },
 
   // 9 ── Hussein
   { type: 'honor', f: 1, video: { src: 'assets/video/hussein.mp4', poster: 'assets/video/hussein-poster.jpg',
@@ -135,6 +136,15 @@ window.SLIDES = [
     ring: T('Viertel', 'الربع'),
     text: T('Yusuf hat ein Viertel des Korans gelernt und geht seinen Weg mit Freude weiter.', 'حفظ يوسف ربع القرآن الكريم ويواصل طريقه بفرح.'),
     notes: T('Wir ehren Yusuf Abdelrahim: Er hat ein Viertel des Korans gelernt.', 'نكرّم يوسف عبدالرحيم الذي حفظ ربع القرآن.') },
+
+  // 11b ── Leen
+  { type: 'honor', f: 5 / 30, ic: '٥',
+    kicker: T('EHRUNG', 'التكريم'),
+    name: T('Leen Hamad', 'لين حمد'),
+    what: T('Fünf Dschuz des Korans gelernt', 'حفظ ٥ أجزاء من القرآن'),
+    ring: T('5 Dschuz', '٥ أجزاء'),
+    text: T('Leen hat fünf Dschuz des Korans gelernt und geht ihren Weg mit Eifer weiter.', 'حفظت لين خمسة أجزاء من القرآن الكريم وتواصل طريقها باجتهاد.'),
+    notes: T('Wir ehren Leen Hamad: Sie hat fünf Dschuz des Korans gelernt.', 'نكرّم لين حمد التي حفظت خمسة أجزاء من القرآن.') },
 
   // 12 ── Mohammed Abu Warda
   { type: 'honor', journey: [T('Buchstaben', 'الحروف'), T('Lesen', 'القراءة'), T('Auswendiglernen', 'الحفظ'), T('Wettbewerb', 'المسابقة')],

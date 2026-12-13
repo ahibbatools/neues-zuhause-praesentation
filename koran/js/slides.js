@@ -76,7 +76,7 @@
   R.honor = (c, L) => {
     const left = c.video ? `<div class="hvid rv" style="--d:2"><video class="vid portrait" src="${c.video.src}" poster="${c.video.poster}" controls playsinline preload="none"></video><p class="soft vhint">${esc(c.video.hint[L])}</p></div>`
       : c.journey ? `<div class="journey rv" style="--d:2">${c.journey.map((s, i) => `<div class="jstep"><i>${i + 1}</i><span>${esc(s[L])}</span></div>`).join('')}</div>`
-      : `<div class="rv" style="--d:2">${ring(c.f, c.ring[L])}</div>`;
+      : `<div class="rv" style="--d:2">${ring(c.f, c.ring[L], c.ic)}</div>`;
     return `<div class="two honor ${c.video ? 'withvid' : ''}">
       <div class="hleft">${left}</div>
       <div class="hright">
