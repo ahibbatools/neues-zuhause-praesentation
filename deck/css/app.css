@@ -57,3 +57,11 @@
 .gthumb .stage-wrap { position: absolute; inset: 0; pointer-events: none; } .gthumb b { position: absolute; z-index: 3; bottom: 4px; inset-inline-start: 6px; background: var(--gold); color: var(--bg); font-size: 12px; padding: 0 8px; }
 .gate .pbtns button { min-height: 140px; }
 @media (max-width: 900px) { .pres { grid-template-columns: 1fr; grid-template-rows: 56px 1fr auto; } .pside { padding: 0 14px 14px; max-height: 45vh; } }
+
+/* Präsentator: Folie füllt den ganzen Bildschirm, Leiste erscheint nur oben beim Annähern der Maus */
+.pres { display: block; }
+.pmain { position: absolute; inset: 0; padding: 0; } .pmain .stage-wrap { border: 0; }
+.ptop { position: fixed; top: 0; left: 0; right: 0; height: 56px; z-index: 50; background: rgba(8,5,16,.96); transform: translateY(-105%); transition: transform .22s ease; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+.ptop.show { transform: none; }
+.ptop .tb { white-space: nowrap; } .ptop #prev, .ptop #next { min-height: 38px; font-size: 14px; flex: none; }
+@media (max-width: 900px) { .pres { display: block; } .ptop { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 12px; } }
