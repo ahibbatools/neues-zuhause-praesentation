@@ -25,3 +25,7 @@ Das Publikum braucht eine öffentlich erreichbare Adresse für `deck/`. GitHub P
 ## Akademie-Präsentation (`koran/`)
 
 Zweite Präsentation für die Alahibba Koranakademie (Zahlen, Programme, Wettbewerb, Ehrung) – gleiche Technik, eigener Sync-Kanal, Violett + Gold wie die Akademie-Webseite. Erreichbar unter `/koran/` (Publikum: `koran/`, Vortragende:r: `koran/presenter.html`). Das Original-Video (`koran/*.mp4`) bleibt lokal; im Repo liegt nur die komprimierte Fassung in `koran/assets/video/`.
+
+## Startseite für den Beamer (`start.html`)
+
+Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am unteren Rand) zwischen vier Ansichten wechselt: **1** Hintergrundbild · **2** QR-Codes (Moschee + Akademie) · **3** Moschee-Präsentation (Präsentator) · **4** Akademie-Präsentation (Präsentator). Direkt per `start.html#3` öffnen. `F` schaltet Vollbild um.
