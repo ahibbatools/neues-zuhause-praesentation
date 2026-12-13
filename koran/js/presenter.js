@@ -1,18 +1,14 @@
 (function () {
   const $ = id => document.getElementById(id), N = Deck.count;
-  let L = localStorage.getItem('plang') || 'de', cur = 0, main, next, t0 = 0;
+  const L = 'ar'; let cur = 0, main, next, t0 = 0;
   const qs = new URLSearchParams(location.search);
 
-  function notes() {
-    const o = L === 'de' ? 'ar' : 'de';
-    const n = SLIDES[cur].notes;
-    $('notes').innerHTML = `<div class="nt" lang="${L}" dir="${L === 'ar' ? 'rtl' : 'ltr'}">${n[L]}</div><div class="nt alt" lang="${o}" dir="${o === 'ar' ? 'rtl' : 'ltr'}">${n[o]}</div>`;
-  }
+  function notes() { $('notes').innerHTML = `<div class="nt" lang="ar" dir="rtl">${SLIDES[cur].notes.ar}</div>`; }
   function go(i, animate = true) {
     cur = Math.max(0, Math.min(N - 1, i));
     main.show(cur, L, animate); useLocal();
     next.show(Math.min(cur + 1, N - 1), L, false);
-    $('nextH').textContent = cur === N - 1 ? (L === 'ar' ? 'النهاية' : 'Ende') : (L === 'ar' ? 'الشريحة التالية' : 'Nächste Folie');
+    $('nextH').textContent = cur === N - 1 ? 'النهاية' : 'الشريحة التالية';
     $('cnt').textContent = `${cur + 1} / ${N}`;
     notes(); publish();
   }
@@ -24,10 +20,9 @@
   }
   function sendVid() { const v = $('pmain').querySelector('video'); if (v) Sync.local({ i: cur, lang: L, vid: { playing: !v.paused, t: v.currentTime, src: localUrl } }); }
   function publish() { Sync.publish({ i: cur, lang: L }); }
-  function setLang(l) { L = l; localStorage.setItem('plang', l); document.querySelectorAll('.seg .tb').forEach(b => b.classList.toggle('on', b.dataset.l === l)); if (main) go(cur, false); }
 
   function audienceUrl() {
-    return localStorage.getItem('aud_url') || (CONFIG.AUDIENCE_URL || new URL('index.html', location.href).href);
+    return localStorage.getItem('aud_url_akademie') || (CONFIG.AUDIENCE_URL || new URL('index.html', location.href).href);
   }
   function drawQr() {
     const u = $('qrIn').value.trim() || audienceUrl();
@@ -36,7 +31,7 @@
     $('qrUrl').textContent = u;
     const local = /^(localhost|127\.|192\.168\.|10\.|0\.0\.0\.0)/.test(new URL(u).hostname);
     $('qrWarn').hidden = !local;
-    if (local) $('qrWarn').textContent = 'Achtung: Diese Adresse ist nur im lokalen Netzwerk erreichbar. Für das Publikum die öffentliche Adresse (z. B. GitHub Pages) oben eintragen.';
+    if (local) $('qrWarn').textContent = 'تنبيه: هذا العنوان يعمل داخل الشبكة المحلية فقط. للجمهور اكتب العنوان العام (مثل GitHub Pages) في الحقل أعلاه.';
   }
   function openQr() { $('qrIn').value = audienceUrl(); drawQr(); $('qrOvl').hidden = false; }
   function openGrid() {
@@ -51,11 +46,10 @@
   }
   function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); }
 
-  function start(l) {
-    setLang(l); $('gate').hidden = true; $('pres').hidden = false;
+  function start() {
     main = new Deck.Stage($('pmain'), { fixed: true, lang: L });
     const pn = $('pnext'); next = new Deck.Stage(pn, { fixed: true, lang: L });
-    Sync.listen(() => {}, ok => { $('live').classList.toggle('on', ok); $('liveTxt').textContent = ok ? 'Publikum verbunden' : 'Verbinde …'; });
+    Sync.listen(() => {}, ok => { $('live').classList.toggle('on', ok); $('liveTxt').textContent = ok ? 'الجمهور متصل' : 'جارٍ الاتصال …'; });
     go(+qs.get('s') || 0); t0 = Date.now();
     setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
     ['play', 'pause', 'seeked'].forEach(ev => $('pmain').addEventListener(ev, sendVid, true));
@@ -63,15 +57,14 @@
     setInterval(publish, 20000);                   // Heartbeat, damit Nachzügler sofort synchron sind
   }
 
-  document.querySelectorAll('#gate [data-lang]').forEach(b => b.onclick = () => start(b.dataset.lang));
-  document.querySelectorAll('.seg .tb').forEach(b => b.onclick = () => setLang(b.dataset.l));
   $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
   $('qrBtn').onclick = openQr; $('qrClose').onclick = () => $('qrOvl').hidden = true;
-  $('qrIn').oninput = () => { try { localStorage.setItem('aud_url', $('qrIn').value.trim()); drawQr(); } catch (e) {} };
+  $('qrIn').oninput = () => { try { localStorage.setItem('aud_url_akademie', $('qrIn').value.trim()); drawQr(); } catch (e) {} };
   $('vidFile').onclick = () => $('vidIn').click();
-  $('vidIn').onchange = e => { const f = e.target.files[0]; if (!f) return; if (localUrl) URL.revokeObjectURL(localUrl); localUrl = URL.createObjectURL(f); $('vidFile').textContent = 'Video: ' + f.name.slice(0, 18); useLocal(); };
+  $('vidIn').onchange = e => { const f = e.target.files[0]; if (!f) return; if (localUrl) URL.revokeObjectURL(localUrl); localUrl = URL.createObjectURL(f); $('vidFile').textContent = 'فيديو: ' + f.name.slice(0, 18); useLocal(); };
   $('gridBtn').onclick = openGrid; $('fs').onclick = toggleFs;
   $('beamer').onclick = () => window.open(new URL('index.html?screen=1', location.href).href, 'alahibba-beamer', 'popup,width=1280,height=720');
+  start();
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT') return;
     if (!$('qrOvl').hidden || !$('gridOvl').hidden) { if (e.key === 'Escape' || e.key.toLowerCase() === 'q' || e.key.toLowerCase() === 'g') { $('qrOvl').hidden = $('gridOvl').hidden = true; } return; }

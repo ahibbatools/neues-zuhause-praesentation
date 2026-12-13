@@ -2,26 +2,24 @@
 (function () {
   const $ = id => document.getElementById(id), qs = new URLSearchParams(location.search);
   const screen = qs.get('screen') === '1';                 // Beamer-Ansicht: folgt Sprache der Präsentation
-  let lang = qs.get('lang') || localStorage.getItem('lang');
-  if (lang !== 'de' && lang !== 'ar') lang = null;
-  let stage, cur = 0, presI = null, following = true, connected = false, presLang = 'de';
+  const lang = 'ar';                                       // nur Arabisch
+  let stage, cur = 0, presI = null, following = true, connected = false, presLang = 'ar';
   const N = Deck.count;
 
   function applyChrome() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     const u = UI[lang];
-    $('langBtn').textContent = lang === 'de' ? 'عربي' : 'Deutsch';
     $('prev').setAttribute('aria-label', u.prev); $('next').setAttribute('aria-label', u.next);
     $('follow').textContent = u.follow;
     status();
   }
   function status() {
-    const u = UI[lang || 'de'], p = $('live');
+    const u = UI.ar, p = $('live');
     p.classList.toggle('on', connected); $('liveTxt').textContent = connected ? u.live : u.offline;
   }
   function show(i, animate = true) {
     cur = Math.max(0, Math.min(N - 1, i));
-    stage.show(cur, screen ? presLang : lang, animate);
+    stage.show(cur, lang, animate);
     $('progBar').style.width = ((cur + 1) / N * 100) + '%';
     $('prev').disabled = cur === 0; $('next').disabled = cur === N - 1;
     updateFollow();
@@ -40,13 +38,11 @@
   function manual(i) { following = false; show(i); }
 
   function start(l) {
-    lang = l; localStorage.setItem('lang', l);
-    $('picker').hidden = true; $('app').hidden = false; if (screen) $('app').classList.add('screen');
+    $('app').hidden = false; if (screen) $('app').classList.add('screen');
     applyChrome();
     if (!stage) {
       stage = new Deck.Stage($('view'), { lang });
       $('prev').onclick = () => manual(cur - 1); $('next').onclick = () => manual(cur + 1);
-      $('langBtn').onclick = () => { lang = lang === 'de' ? 'ar' : 'de'; localStorage.setItem('lang', lang); applyChrome(); show(cur, false); };
       $('follow').onclick = () => { following = true; if (presI !== null) show(presI); };
       document.addEventListener('keydown', e => {
         if (e.key === 'ArrowRight' || e.key === 'PageDown') manual(cur + (document.dir === 'rtl' ? -1 : 1));
@@ -59,7 +55,7 @@
         if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) { const d = (dx < 0 ? 1 : -1) * (document.dir === 'rtl' ? -1 : 1); manual(cur + d); } }, { passive: true });
       Sync.listen(m => {
         if (m.vid) { if (screen) applyVid(m.vid); return; }   // Video-Zustand nur fürs Beamer-Fenster
-        presI = m.i; if (m.lang) presLang = m.lang;
+        presI = m.i;
         if (screen) { show(m.i); return; }
         if (following) show(m.i); else updateFollow();
       }, ok => { connected = ok; status(); });
@@ -67,8 +63,6 @@
     show(cur, false);
   }
 
-  document.querySelectorAll('#picker [data-lang]').forEach(b => b.addEventListener('click', () => start(b.dataset.lang)));
-  if (screen) { document.body.classList.add('screen'); start(lang || 'de'); }
-  else if (lang) start(lang);
-  else $('picker').hidden = false;
+  if (screen) document.body.classList.add('screen');
+  start('ar');
 })();

@@ -1,5 +1,5 @@
 // ============================================================
-//  Alahibba Koranakademie · Präsentation · Deutsch + Arabisch
+//  Alahibba Koranakademie · Präsentation · nur Arabisch (Texte DE bleiben als Referenz)
 //  عرض أكاديمية الأحبة للقرآن الكريم · بالألمانية والعربية
 //  Quellen: Akademie-Webseite (Programme, Stufen, Anmeldung, Kontakt) + Angaben des Lehrers
 // ============================================================
@@ -82,10 +82,10 @@ window.SLIDES = [
     kicker: T('DER HAUPTPREIS', 'الجائزة الكبرى'),
     title: T('Eine Umra für den ersten Platz', 'رحلة عمرة للمركز الأول'),
     text: T('Wer in der Stufe „Sure An-Nisa“ den ersten Platz belegt – bei den Männern und bei den Frauen –, gewinnt eine Umra.',
-            'من يحصل على المركز الأول في مستوى «سورة النساء» – عند الرجال وعند النساء – يفوز برحلة عمرة.'),
+            'الفائز بالمركز الأول في مستوى «سورة النساء» فقط – من الرجال ومن النساء – يفوز برحلة عمرة.'),
     big: T('عمرة', 'عمرة'), lab: T('Umra', 'رحلة عمرة'),
     notes: T('Der Hauptpreis: Wer in der Stufe Sure An-Nisa den ersten Platz belegt, bei Männern und Frauen, gewinnt eine Umra.',
-             'الجائزة الكبرى: من يحصل على المركز الأول في مستوى سورة النساء، عند الرجال والنساء، يفوز برحلة عمرة.') },
+             'الجائزة الكبرى: الفائز بالمركز الأول في مستوى سورة النساء فقط، من الرجال ومن النساء، يفوز برحلة عمرة.') },
 
   // 7 ── Ehrung (Abschnitt)
   { type: 'section',
