@@ -148,7 +148,8 @@
       this.wrap.classList.toggle('flow', flow);
       if (flow) { this.stage.style.cssText = ''; return; }
       const s = Math.min(w / 1920, h / 1080);
-      this.stage.style.cssText = `width:1920px;height:1080px;transform:scale(${s});left:${(w - 1920 * s) / 2}px;top:${(h - 1080 * s) / 2}px`;
+      // Bühne füllt immer den ganzen Bildschirm: Maßstab nach der knapperen Seite, die andere Seite wird entsprechend länger
+      this.stage.style.cssText = `width:${w / s}px;height:${h / s}px;transform:scale(${s});left:0;top:0`;
     }
     show(i, L, animate = true) {
       i = Math.max(0, Math.min(S.length - 1, i)); this.i = i; if (L) this.L = L;
