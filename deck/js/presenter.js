@@ -3,16 +3,11 @@
   let L = localStorage.getItem('plang') || 'de', cur = 0, main, t0 = 0;
   const qs = new URLSearchParams(location.search);
 
-  function notes() {
-    const o = L === 'de' ? 'ar' : 'de';
-    const n = SLIDES[cur].notes;
-    $('notes').innerHTML = `<div class="nt" lang="${L}" dir="${L === 'ar' ? 'rtl' : 'ltr'}">${n[L]}</div><div class="nt alt" lang="${o}" dir="${o === 'ar' ? 'rtl' : 'ltr'}">${n[o]}</div>`;
-  }
   function go(i, animate = true) {
     cur = Math.max(0, Math.min(N - 1, i));
     main.show(cur, L, animate); useLocal();
     $('cnt').textContent = `${cur + 1} / ${N}`;
-    notes(); publish();
+    publish();
   }
   // Original-Video vom eigenen Computer (kein Upload/Download): Datei wählen, läuft im Folienfenster und im Beamer-Fenster
   let localUrl = null;
@@ -53,6 +48,14 @@
     setLang(l); $('gate').hidden = true; $('pres').hidden = false;
     main = new Deck.Stage($('pmain'), { fixed: true, lang: L });
     Sync.listen(() => {}, ok => { $('live').classList.toggle('on', ok); $('liveTxt').textContent = ok ? 'Publikum verbunden' : 'Verbinde …'; });
+    // Leiste oben: nur sichtbar, wenn die Maus oben ist (oder kurz nach dem Laden)
+    const bar = document.querySelector('.ptop'); let ht;
+    const showBar = () => { clearTimeout(ht); bar.classList.add('show'); };
+    const hideBar = d => { clearTimeout(ht); ht = setTimeout(() => { if (!bar.matches(':hover')) bar.classList.remove('show'); }, d); };
+    document.addEventListener('mousemove', e => { if (e.clientY < 70 || bar.matches(':hover')) showBar(); else if (bar.classList.contains('show')) hideBar(500); });
+    document.addEventListener('touchstart', e => { if (e.touches[0].clientY < 70) { showBar(); hideBar(4000); } }, { passive: true });
+    bar.addEventListener('click', () => { if (document.activeElement) document.activeElement.blur(); });
+    showBar(); hideBar(3500);
     go(+qs.get('s') || 0); t0 = Date.now();
     setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
     ['play', 'pause', 'seeked'].forEach(ev => $('pmain').addEventListener(ev, sendVid, true));
