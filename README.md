@@ -28,7 +28,7 @@ Zweite Präsentation für die Alahibba Koranakademie (Zahlen, Programme, Wettbew
 
 ## Startseite für den Beamer (`start.html`)
 
-Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am oberen Rand) zwischen den Ansichten wechselt: **1** Hintergrundbild · **2** QR-Code zum Übersetzungs-Meeting (Google Meet) · **3** Jubiläumsquiz (externe Seite `tajweed.pythonanywhere.com`, eingebettet; öffnet in einem eigenen Tab, falls der Server die Einbettung nicht erlaubt) · **4** Moschee-Präsentation (Präsentator) · **5** Akademie-Präsentation (Präsentator). `F` schaltet Vollbild um. Direkt per `start.html#4` öffnen.
+Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am oberen Rand) zwischen den Ansichten wechselt: **1** Hintergrundbild · **2** QR-Code zum Übersetzungs-Meeting (Google Meet) · **3** Jubiläumsquiz (externe Seite `tajweed.pythonanywhere.com`, öffnet in einem eigenen Tab) · **4** Moschee-Präsentation (Präsentator) · **5** Akademie-Präsentation (Präsentator). `F` schaltet Vollbild um. Direkt per `start.html#4` öffnen.
 
 ### Rundgang-Video (volle Qualität)
 
