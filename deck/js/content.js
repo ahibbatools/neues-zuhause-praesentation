@@ -19,6 +19,39 @@ window.SLIDES = [
     notes: T('Heute zeigen wir, wo die Reise hingeht: unser neues Gebäude, wie es aussehen soll, wie wir planen und wo wir finanziell stehen.',
              'اليوم نُريكم وجهة رحلتنا: مبنانا الجديد، وكيف نتصوّره، وكيف نخطّط له، وأين نقف مالياً.') },
 
+  // 2a ── Zum Einstieg: Die Hummel (neu aus der überarbeiteten PowerPoint)
+  { type: 'story', img: 'hummel.png',
+    kicker: T('ZUM EINSTIEG', 'للتمهيد'),
+    title: T('Die Hummel fliegt trotzdem', 'النحلة الطنّانة تطير رغم ذلك'),
+    lines: [
+      T('Der Legende nach dürfte die Hummel gar nicht fliegen: Ihr Körper ist zu schwer, ihre Flügel sind zu klein.',
+        'يُحكى أنّ النحلة الطنّانة لا يُفترض أن تطير أصلاً: فجسمها ثقيل جداً وجناحاها صغيران.'),
+      T('Sie fliegt trotzdem – weil sie nicht weiß, dass sie es angeblich nicht kann.',
+        'لكنها تطير رغم ذلك – لأنها لا تعلم أنها «لا تستطيع».'),
+      T('Und sie hört nie auf, mit den Flügeln zu schlagen.',
+        'وهي لا تتوقف أبداً عن رفرفة جناحيها.')
+    ],
+    theory: T('Theorie:', 'النظرية:'), theory2: T('kann nicht fliegen', 'لا تستطيع الطيران'), reality: T('Realität: sie fliegt!', 'الواقع: إنها تطير!'),
+    lw: T('Kleine Flügel', 'جناحان صغيران'), lb: T('Schwerer Körper', 'جسم ثقيل'),
+    notes: T('Kennt ihr die Geschichte von der Hummel? Man erzählt sich, dass sie nach den Regeln der Physik eigentlich gar nicht fliegen könnte – zu schwerer Körper, zu kleine Flügel. Aber die Hummel weiß davon nichts. Sie schlägt mit den Flügeln und fliegt trotzdem.',
+             'هل تعرفون قصة النحلة الطنّانة؟ يُقال إنها بحسب قوانين الفيزياء لا يُفترض أن تطير أصلاً – جسم ثقيل وجناحان صغيران. لكنها لا تعلم بذلك. فترفرف بجناحيها وتطير رغم ذلك.') },
+
+  // 2b ── Und wir? Die Hummel und unsere Gemeinde
+  { type: 'compare',
+    kicker: T('UND WIR?', 'ونحن؟'),
+    title: T('Unser Projekt ist wie die Hummel', 'مشروعنا مثل النحلة الطنّانة'),
+    h1: T('DIE HUMMEL', 'النحلة الطنّانة'), h2: T('UNSERE GEMEINDE', 'جماعتنا'),
+    rows: [
+      [T('Schwerer Körper', 'جسم ثقيل'), T('Ein großes Projekt: über 3 Mio. € Gesamtkosten', 'مشروع كبير: أكثر من 3 ملايين يورو إجمالي التكاليف')],
+      [T('Kleine Flügel', 'جناحان صغيران'), T('Begrenzte eigene Mittel – wir sind eine Gemeinde, kein Konzern', 'إمكانات ذاتية محدودة – نحن جماعة لا شركة كبرى')],
+      [T('Unermüdlicher Flügelschlag', 'رفرفة لا تتوقف'), T('Unser Einsatz: Spenden, Planung und Ehrenamt', 'جهدنا: التبرعات والتخطيط والعمل التطوعي')],
+      [T('Sie fliegt trotzdem', 'ومع ذلك تطير'), T('Das Gebäude ist gekauft – 965.500 € sind bereits bezahlt', 'المبنى مُشترى – وقد دُفع منه 965.500 يورو')]
+    ],
+    ayah: 'وَمَن يَتَوَكَّلْ عَلَى ٱللَّهِ فَهُوَ حَسْبُهُۥ',
+    ayahTr: T('Wer auf Allah vertraut, dem genügt Er. (sinngemäß, Sure 65, Vers 3)', 'سورة الطلاق، الآية 3'),
+    notes: T('Genau wie die Hummel: Auf dem Papier ist unser Projekt eigentlich zu groß für uns. Aber wir haben schon so viel geschafft – das Gebäude ist gekauft. Wir schlagen weiter mit den Flügeln, und den Rest legen wir in Allahs Hände. Wer auf Allah vertraut, dem genügt Er.',
+             'تماماً مثل النحلة: على الورق مشروعنا أكبر منا. لكننا أنجزنا الكثير – المبنى مُشترى. سنواصل الرفرفة ونترك الباقي بيد الله. ومن يتوكل على الله فهو حسبه.') },
+
   // 2b ── Alahibba in Zahlen (Quelle: alahibba.de/de/donation)
   { type: 'numbers',
     kicker: T('ALAHIBBA IN ZAHLEN', 'الأحبّة بالأرقام'),
@@ -33,30 +66,6 @@ window.SLIDES = [
             T('Vorträge, Konferenzen, Kurse und Feste', 'محاضرات ومؤتمرات ودورات واحتفالات'), T('Unterricht mit Simultanübersetzung', 'دروس بترجمة فورية لغير الناطقين بالعربية')],
     notes: T('Bevor wir über das Gebäude sprechen: Das ist die Gemeinde, für die wir bauen. Seit 2010 gewachsen, mit bis zu 400 Betenden am Freitag, 287 aktiven Mitgliedern und 120 Schülerinnen und Schülern in unseren Akademien.',
              'قبل أن نتحدث عن المبنى: هذه هي الجماعة التي نبني من أجلها. نمَت منذ عام 2010، ويحضر الجمعة حتى 400 مصلٍّ، ولدينا 287 عضواً نشطاً و120 طالباً وطالبة في أكاديمياتنا.') },
-
-  // 2c ── Karte
-  { type: 'map',
-    kicker: T('DER NEUE STANDORT', 'الموقع الجديد'),
-    title: T('Augustin-Rösch-Straße 25', 'Augustin-Rösch-Straße 25'),
-    addr: T('80935 München', '80935 ميونخ'),
-    facts: [[863, T('m² Grundstück', 'م² مساحة الأرض')], [610, T('m² Nutzfläche', 'م² مساحة الاستخدام')]],
-    reach: T('Erreichbarkeit in Minuten', 'مدة الوصول بالدقائق'),
-    modes: [[T('Auto', 'سيارة'), 7], [T('Rad', 'دراجة'), 6], [T('zu Fuß', 'مشياً'), 17]],
-    reset: T('Gesamtansicht', 'عرض الكل'),
-    groups: [
-      { h: T('U-Bahn U2', 'مترو U2'), pts: [
-        { ll: [48.1959252, 11.5718148], t: T('Am Hart', 'Am Hart'), k: 'sub' },
-        { ll: [48.2043435, 11.5693933], t: T('Harthof', 'Harthof'), k: 'sub' },
-        { ll: [48.2122973, 11.5636448], t: T('Dülferstraße', 'Dülferstraße'), k: 'sub' } ] },
-      { h: T('Bus', 'الحافلات'), pts: [
-        { ll: [48.2011946, 11.563485], t: T('Augustin-Rösch-Straße', 'Augustin-Rösch-Straße'), k: 'bus' },
-        { ll: [48.2001069, 11.5604401], t: T('Olschewskibogen', 'Olschewskibogen'), k: 'bus' } ] },
-      { h: T('In der Nähe', 'بالقرب منّا'), pts: [
-        { ll: [48.2128152, 11.5636914], t: T('MIRA Einkaufszentrum', 'مركز MIRA التجاري'), k: 'shop' } ] }
-    ],
-    home: { ll: [48.2009684, 11.5593053], t: T('Neue Al-Ahibba Moschee', 'مسجد الأحبّة الجديد') },
-    notes: T('Hier steht unser neues Zuhause: Augustin-Rösch-Straße 25 in München. Mit der U2 bis Dülferstraße, Harthof oder Am Hart, oder mit dem Bus bis Augustin-Rösch-Straße. Tippt auf die Haltestellen, dann zoomt die Karte dorthin.',
-             'هنا بيتنا الجديد: Augustin-Rösch-Straße 25 في ميونخ. بالمترو U2 حتى Dülferstraße أو Harthof أو Am Hart، أو بالحافلة حتى Augustin-Rösch-Straße. المسوا المحطات لتقترب الخريطة منها.') },
 
   // 3 ── Highlight: Fläche
   { type: 'area',
@@ -219,6 +228,38 @@ window.SLIDES = [
     notes: T('Jede Stufe baut auf der vorherigen auf. Die gründliche Planung kostet Zeit – aber sie kommt uns auch entgegen, denn wir brauchen noch mehr Mittel, bevor der Umbau starten kann.',
              'كل مرحلة تبنى على سابقتها. التخطيط الدقيق يستغرق وقتاً، لكنه يخدمنا أيضاً، فنحن نحتاج إلى مزيد من الأموال قبل أن يبدأ التحويل.') },
 
+  // 2c ── Karte
+  { type: 'map',
+    kicker: T('DER NEUE STANDORT', 'الموقع الجديد'),
+    title: T('Augustin-Rösch-Straße 25', 'Augustin-Rösch-Straße 25'),
+    addr: T('80935 München', '80935 ميونخ'),
+    facts: [[863, T('m² Grundstück', 'م² مساحة الأرض')], [610, T('m² Nutzfläche', 'م² مساحة الاستخدام')]],
+    reach: T('Erreichbarkeit in Minuten', 'مدة الوصول بالدقائق'),
+    modes: [[T('Auto', 'سيارة'), 7], [T('Rad', 'دراجة'), 6], [T('zu Fuß', 'مشياً'), 17]],
+    reset: T('Gesamtansicht', 'عرض الكل'),
+    groups: [
+      { h: T('U-Bahn U2', 'مترو U2'), pts: [
+        { ll: [48.1959252, 11.5718148], t: T('Am Hart', 'Am Hart'), k: 'sub' },
+        { ll: [48.2043435, 11.5693933], t: T('Harthof', 'Harthof'), k: 'sub' },
+        { ll: [48.2122973, 11.5636448], t: T('Dülferstraße', 'Dülferstraße'), k: 'sub' } ] },
+      { h: T('Bus', 'الحافلات'), pts: [
+        { ll: [48.2011946, 11.563485], t: T('Augustin-Rösch-Straße', 'Augustin-Rösch-Straße'), k: 'bus' },
+        { ll: [48.2001069, 11.5604401], t: T('Olschewskibogen', 'Olschewskibogen'), k: 'bus' } ] },
+      { h: T('In der Nähe', 'بالقرب منّا'), pts: [
+        { ll: [48.2128152, 11.5636914], t: T('MIRA Einkaufszentrum', 'مركز MIRA التجاري'), k: 'shop' } ] }
+    ],
+    home: { ll: [48.2009684, 11.5593053], t: T('Neue Al-Ahibba Moschee', 'مسجد الأحبّة الجديد') },
+    notes: T('Hier steht unser neues Zuhause: Augustin-Rösch-Straße 25 in München. Mit der U2 bis Dülferstraße, Harthof oder Am Hart, oder mit dem Bus bis Augustin-Rösch-Straße. Tippt auf die Haltestellen, dann zoomt die Karte dorthin.',
+             'هنا بيتنا الجديد: Augustin-Rösch-Straße 25 في ميونخ. بالمترو U2 حتى Dülferstraße أو Harthof أو Am Hart، أو بالحافلة حتى Augustin-Rösch-Straße. المسوا المحطات لتقترب الخريطة منها.') },
+
+  // 2d ── Rundgang-Video
+  { type: 'video', kicker: T('RUNDGANG', 'جولة'), title: T('Ein Blick in unser neues Zuhause', 'نظرة على بيتنا الجديد'),
+    src: 'assets/video/rundgang.mp4', poster: 'assets/video/rundgang-poster.jpg',
+    cap: T('Rundgang durch die Moschee · Video mit deutschem Ton', 'جولة داخل المسجد · الفيديو بصوت ألماني'),
+    hint: T('Zum Ansehen auf Play tippen – das Video wird erst dann geladen.', 'اضغط تشغيل للمشاهدة – لن يُحمَّل الفيديو إلا عندئذٍ.'),
+    notes: T('Zum Abschluss ein Rundgang durch unser zukünftiges Zuhause (ca. 3 Minuten). Auf Play drücken; das Video läuft auf Deutsch.',
+             'في الختام جولة داخل بيتنا المستقبلي (حوالي ٣ دقائق). اضغط تشغيل؛ الفيديو بصوت ألماني.') },
+
   // 16 ── Teil 2
   { type: 'section',
     kicker: T('TEIL 2', 'الجزء الثاني'),
@@ -315,13 +356,7 @@ window.SLIDES = [
     donate: T('Spendenkonto / IBAN oder Spenden-QR-Code', 'حساب التبرعات / IBAN أو رمز QR للتبرع'),
     holder: T('Kontoinhaber', 'صاحب الحساب'), online: T('Online spenden', 'تبرّع عبر الإنترنت'), ref: T('Verwendungszweck', 'سبب التحويل'),
     notes: T('Möge Allah euch alle belohnen. Wer das Projekt unterstützen möchte, findet hier unser Spendenkonto.',
-             'جزاكم الله جميعاً خيراً. من أراد دعم المشروع فسيجد هنا حساب التبرعات.') },
-  { type: 'video', kicker: T('RUNDGANG', 'جولة'), title: T('Ein Blick in unser neues Zuhause', 'نظرة على بيتنا الجديد'),
-    src: 'assets/video/rundgang.mp4', poster: 'assets/video/rundgang-poster.jpg',
-    cap: T('Rundgang durch die Moschee · Video mit deutschem Ton', 'جولة داخل المسجد · الفيديو بصوت ألماني'),
-    play: T('Video abspielen', 'تشغيل الفيديو'),
-    notes: T('Zum Abschluss ein Rundgang durch unser zukünftiges Zuhause (ca. 3 Minuten). Auf Play drücken; das Video läuft auf Deutsch.',
-             'في الختام جولة داخل بيتنا المستقبلي (حوالي ٣ دقائق). اضغط تشغيل؛ الفيديو بصوت ألماني.') }
+             'جزاكم الله جميعاً خيراً. من أراد دعم المشروع فسيجد هنا حساب التبرعات.') }
 ];
 
 // Oberfläche · واجهة التطبيق

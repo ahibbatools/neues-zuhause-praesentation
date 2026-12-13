@@ -129,7 +129,27 @@
   R.video = (c, L) => `
     ${head(c, L)}
     <div class="vidwrap rv" style="--d:2"><video class="vid" src="${c.src}" poster="${c.poster}" controls playsinline preload="none"></video></div>
-    <p class="soft vcap ${rv(4)}">${esc(c.cap[L])}</p>`;
+    <p class="soft vcap ${rv(4)}">${esc(c.cap[L])}</p>
+    <p class="soft vhint">${esc(c.hint[L])}</p>`;
+
+  R.story = (c, L) => `
+    <div class="two story">
+      <div>
+        ${head(c, L)}
+        <div class="lines">${c.lines.map((t, i) => `<p class="${rv(2 + i)}">${esc(t[L])}</p>`).join('')}</div>
+        <div class="theory rv" style="--d:5"><span>${esc(c.theory[L])}</span><s>${esc(c.theory2[L])}</s></div>
+        <p class="real rv" style="--d:6">${esc(c.reality[L])}</p>
+      </div>
+      <figure class="bee rv" style="--d:3"><img src="assets/img/${c.img}" alt=""><figcaption class="lw">${esc(c.lw[L])}</figcaption><figcaption class="lb">${esc(c.lb[L])}</figcaption></figure>
+    </div>`;
+
+  R.compare = (c, L) => `
+    ${head(c, L)}
+    <div class="cmp">
+      <div class="cmph"><span>${esc(c.h1[L])}</span><i></i><span>${esc(c.h2[L])}</span></div>
+      ${c.rows.map((r, i) => `<div class="cr ${rv(2 + i)}"><span class="l">${esc(r[0][L])}</span><i>${L === 'ar' ? '←' : '→'}</i><span class="r">${esc(r[1][L])}</span></div>`).join('')}
+    </div>
+    <div class="ayah rv" style="--d:7"><p dir="rtl" lang="ar">${esc(c.ayah)}</p><small>${esc(c.ayahTr[L])}</small></div>`;
 
   R.section = (c, L) => `
     <div class="center section">

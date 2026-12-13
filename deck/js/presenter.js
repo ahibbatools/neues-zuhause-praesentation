@@ -10,12 +10,19 @@
   }
   function go(i, animate = true) {
     cur = Math.max(0, Math.min(N - 1, i));
-    main.show(cur, L, animate);
+    main.show(cur, L, animate); useLocal();
     next.show(Math.min(cur + 1, N - 1), L, false);
     $('nextH').textContent = cur === N - 1 ? (L === 'ar' ? 'النهاية' : 'Ende') : (L === 'ar' ? 'الشريحة التالية' : 'Nächste Folie');
     $('cnt').textContent = `${cur + 1} / ${N}`;
     notes(); publish();
   }
+  // Original-Video vom eigenen Computer (kein Upload/Download): Datei wählen, läuft im Folienfenster und im Beamer-Fenster
+  let localUrl = null;
+  function useLocal() {
+    const v = $('pmain').querySelector('video');
+    if (v && localUrl && v.getAttribute('src') !== localUrl) { v.src = localUrl; v.preload = 'auto'; setTimeout(sendVid, 300); }
+  }
+  function sendVid() { const v = $('pmain').querySelector('video'); if (v) Sync.local({ i: cur, lang: L, vid: { playing: !v.paused, t: v.currentTime, src: localUrl } }); }
   function publish() { Sync.publish({ i: cur, lang: L }); }
   function setLang(l) { L = l; localStorage.setItem('plang', l); document.querySelectorAll('.seg .tb').forEach(b => b.classList.toggle('on', b.dataset.l === l)); if (main) go(cur, false); }
 
@@ -51,7 +58,6 @@
     Sync.listen(() => {}, ok => { $('live').classList.toggle('on', ok); $('liveTxt').textContent = ok ? 'Publikum verbunden' : 'Verbinde …'; });
     go(+qs.get('s') || 0); t0 = Date.now();
     setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('timer').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 1000);
-    const sendVid = () => { const v = $('pmain').querySelector('video'); if (v) Sync.local({ i: cur, lang: L, vid: { playing: !v.paused, t: v.currentTime } }); };
     ['play', 'pause', 'seeked'].forEach(ev => $('pmain').addEventListener(ev, sendVid, true));
     setInterval(() => { const v = $('pmain').querySelector('video'); if (v && !v.paused) sendVid(); }, 2000);
     setInterval(publish, 20000);                   // Heartbeat, damit Nachzügler sofort synchron sind
@@ -62,6 +68,8 @@
   $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
   $('qrBtn').onclick = openQr; $('qrClose').onclick = () => $('qrOvl').hidden = true;
   $('qrIn').oninput = () => { try { localStorage.setItem('aud_url', $('qrIn').value.trim()); drawQr(); } catch (e) {} };
+  $('vidFile').onclick = () => $('vidIn').click();
+  $('vidIn').onchange = e => { const f = e.target.files[0]; if (!f) return; if (localUrl) URL.revokeObjectURL(localUrl); localUrl = URL.createObjectURL(f); $('vidFile').textContent = 'Video: ' + f.name.slice(0, 18); useLocal(); };
   $('gridBtn').onclick = openGrid; $('fs').onclick = toggleFs;
   $('beamer').onclick = () => window.open(new URL('index.html?screen=1', location.href).href, 'alahibba-beamer', 'popup,width=1280,height=720');
   document.addEventListener('keydown', e => {

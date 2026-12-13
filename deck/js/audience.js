@@ -32,6 +32,7 @@
   }
   function applyVid(s) {
     const v = $('view').querySelector('video'); if (!v) return;
+    if (s.src && v.getAttribute('src') !== s.src) v.src = s.src;       // lokale Datei des Vortragenden (gleicher Browser)
     v.controls = false; v.muted = true; v.preload = 'auto';          // Ton kommt aus dem Vortragsfenster
     if (Math.abs(v.currentTime - s.t) > 0.8) { try { v.currentTime = s.t; } catch (e) {} }
     if (s.playing && v.paused) v.play().catch(() => {}); else if (!s.playing && !v.paused) v.pause();
