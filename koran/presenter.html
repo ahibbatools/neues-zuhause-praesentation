@@ -1,54 +1,40 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Präsentator · Alahibba Koranakademie</title>
+<title>المقدّم · أكاديمية الأحبة للقرآن الكريم</title>
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-<!-- Sprachwahl des Vortragenden -->
-<main id="gate" class="picker gate">
-  <div class="frame"></div>
-  <img class="plogo" src="assets/img/logo.svg" alt="">
-  <h1>Präsentator-Modus</h1>
-  <p class="psub">In welcher Sprache präsentierst du?<br><span dir="rtl" lang="ar">بأي لغة ستقدّم العرض؟</span></p>
-  <div class="pbtns">
-    <button data-lang="de"><b>Deutsch</b><small>Hauptbildschirm &amp; Notizen auf Deutsch</small></button>
-    <button data-lang="ar" dir="rtl" lang="ar"><b>العربية</b><small>الشاشة الرئيسية والملاحظات بالعربية</small></button>
-  </div>
-  <p class="psub" style="font-size:14px">Das Publikum wählt seine Sprache selbst per QR-Code und sieht jede Folie live in der eigenen Sprache.</p>
-</main>
-
-<div id="pres" class="pres" hidden>
+<div id="pres" class="pres">
   <div class="ptop">
-    <h1>Koranakademie · Präsentator</h1>
+    <h1>أكاديمية الأحبة · المقدّم</h1>
     <span id="live" class="pill" style="margin:0"><i></i><span id="liveTxt"></span></span>
     <span id="timer" class="timer">00:00</span>
-    <div class="seg"><button class="tb" data-l="de">Deutsch</button><button class="tb" data-l="ar">العربية</button></div>
-    <button class="tb" id="qrBtn">QR-Code (Q)</button>
-    <button class="tb" id="gridBtn">Übersicht (G)</button>
-    <button class="tb" id="vidFile" title="Original-Video vom Computer abspielen (ohne Download)">Video (lokal)</button><input type="file" id="vidIn" accept="video/*" hidden>
-    <button class="tb" id="beamer">Beamer-Fenster</button>
-    <button class="tb" id="fs">Vollbild (F)</button>
+    <button class="tb" id="qrBtn">رمز QR ‏(Q)</button>
+    <button class="tb" id="gridBtn">نظرة عامة (G)</button>
+    <button class="tb" id="vidFile" title="تشغيل الفيديو الأصلي من هذا الجهاز (بدون تحميل)">فيديو (من الجهاز)</button><input type="file" id="vidIn" accept="video/*" hidden>
+    <button class="tb" id="beamer">نافذة العارض</button>
+    <button class="tb" id="fs">ملء الشاشة (F)</button>
   </div>
   <div class="pmain" id="pmain"></div>
   <aside class="pside">
-    <div class="pctl"><button class="tb" id="prev">◀ Zurück</button><span class="cnt" id="cnt"></span><button class="tb" id="next">Weiter ▶</button></div>
-    <div class="pbox"><h4>Notizen</h4><div id="notes"></div></div>
-    <div class="pbox"><h4 id="nextH">Nächste Folie</h4><div class="pnext" id="pnext"></div></div>
+    <div class="pctl"><button class="tb" id="prev">السابق ▶</button><span class="cnt" id="cnt"></span><button class="tb" id="next">◀ التالي</button></div>
+    <div class="pbox"><h4>ملاحظات</h4><div id="notes"></div></div>
+    <div class="pbox"><h4 id="nextH">الشريحة التالية</h4><div class="pnext" id="pnext"></div></div>
   </aside>
 </div>
 
 <div id="qrOvl" class="ovl" hidden>
-  <h2 style="color:var(--gold)">Scannen &amp; Sprache wählen · امسح الرمز واختر اللغة</h2>
+  <h2 style="color:var(--gold)">امسح الرمز لمتابعة العرض مباشرةً على هاتفك</h2>
   <div class="qrbig" id="qrBig"></div>
   <div class="u" id="qrUrl"></div>
-  <input id="qrIn" aria-label="Adresse">
+  <input id="qrIn" aria-label="العنوان">
   <div class="warn" id="qrWarn" hidden></div>
-  <button class="tb" id="qrClose">Schließen (Esc)</button>
+  <button class="tb" id="qrClose">إغلاق (Esc)</button>
 </div>
 <div id="gridOvl" class="ovl" hidden style="justify-content:flex-start">
   <div class="grid-ov" id="gridList"></div>
