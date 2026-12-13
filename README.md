@@ -1,6 +1,6 @@
 # Unser neues Zuhause · بيتنا الجديد
 
-Interaktive Präsentation der Al-Ahibba Moschee (Jahreskonferenz „Mihrab & Wirkung“, 13.12.2026) – 23 Folien, **Deutsch + Arabisch**, im Look der Original-PowerPoint.
+Interaktive Präsentation der Al-Ahibba Moschee (Jahreskonferenz „Mihrab & Wirkung“, 13.12.2026) – 29 Folien (u. a. Hummel-Einstieg, Zahlen, interaktive Karte, Grundrisse, Rundgang-Video), **Deutsch + Arabisch**, im Look der Original-PowerPoint.
 
 ## Seiten
 | Datei | Wer | Zweck |
@@ -21,3 +21,7 @@ node dev-server.js     # http://localhost:8790
 
 ## Veröffentlichen
 Das Publikum braucht eine öffentlich erreichbare Adresse für `deck/`. GitHub Pages aus privaten Repos benötigt einen kostenpflichtigen Plan; alternativ Netlify / Cloudflare Pages / Vercel (Ordner `deck/`).
+
+## Akademie-Präsentation (`koran/`)
+
+Zweite Präsentation für die Alahibba Koranakademie (Zahlen, Programme, Wettbewerb, Ehrung) – gleiche Technik, eigener Sync-Kanal, Violett + Gold wie die Akademie-Webseite. Erreichbar unter `/koran/` (Publikum: `koran/`, Vortragende:r: `koran/presenter.html`). Das Original-Video (`koran/*.mp4`) bleibt lokal; im Repo liegt nur die komprimierte Fassung in `koran/assets/video/`.
