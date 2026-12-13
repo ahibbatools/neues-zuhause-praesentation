@@ -28,4 +28,4 @@ Zweite Präsentation für die Alahibba Koranakademie (Zahlen, Programme, Wettbew
 
 ## Startseite für den Beamer (`start.html`)
 
-Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am unteren Rand) zwischen vier Ansichten wechselt: **1** Hintergrundbild · **2** QR-Codes (Moschee + Akademie) · **3** Moschee-Präsentation (Präsentator) · **4** Akademie-Präsentation (Präsentator). Direkt per `start.html#3` öffnen. `F` schaltet Vollbild um.
+Eine Vollbild-Seite, die per Zifferntaste (oder per Maus am oberen Rand) zwischen vier Ansichten wechselt: **1** Hintergrundbild · **2** QR-Code zum Übersetzungs-Meeting (Google Meet) · **3** Moschee-Präsentation (Präsentator) · **4** Akademie-Präsentation (Präsentator). Direkt per `start.html#3` öffnen. `F` schaltet Vollbild um.
