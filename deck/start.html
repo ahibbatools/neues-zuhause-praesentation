@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>الأحبة · شاشة العرض</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0d2e20; overflow: hidden; color: #f7f0de; font-family: "Segoe UI", system-ui, -apple-system, "Noto Sans Arabic", sans-serif; }
+  .view { position: fixed; inset: 0; display: none; } .view.on { display: block; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; background: #050f09; }
+  /* 1 · Hintergrund */
+  #v1 { cursor: pointer; } #v1 img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  /* 2 · QR */
+  #v2 { background: #0d2e20; overflow: hidden; }
+  #v2 .bgimg { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; filter: blur(22px) brightness(.35); }
+  #v2 .in { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.2vh; padding: 3vh 4vw; text-align: center; }
+  #v2 h1 { margin: 0; font-size: 4.6vh; color: #f5cd70; line-height: 1.3; } #v2 h1 small { display: block; font-size: 3vh; color: #f7f0de; font-weight: 500; margin-top: .6vh; direction: ltr; }
+  .qrs { display: flex; gap: 5vw; align-items: stretch; justify-content: center; }
+  .qc { background: rgba(8,28,18,.88); border: 2px solid #E3B957; padding: 2.4vh 2.4vw; display: flex; flex-direction: column; align-items: center; gap: 1.6vh; }
+  .qc h2 { margin: 0; font-size: 3.4vh; color: #fff; line-height: 1.3; } .qc h2 small { display: block; font-size: 2.3vh; color: #C9D7CB; font-weight: 500; direction: ltr; }
+  .qr { background: #fff; padding: 1.6vh; width: 40vh; height: 40vh; } .qr svg { width: 100%; height: 100%; display: block; }
+  .qc .u { font-size: 1.9vh; color: #E3B957; direction: ltr; word-break: break-all; max-width: 40vh; }
+  /* Menü */
+  #dock { position: fixed; left: 0; right: 0; bottom: 0; height: 14px; z-index: 70; }
+  #menu { position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 110%); transition: transform .2s; display: flex; gap: 8px; padding: 10px; background: rgba(5,15,9,.96); border: 1px solid rgba(227,185,87,.6); border-bottom: 0; }
+  #dock:hover #menu { transform: translate(-50%, 0); }
+  #menu button { display: flex; align-items: center; gap: 10px; background: transparent; color: #f7f0de; border: 1px solid rgba(227,185,87,.5); padding: 8px 16px; font: 600 17px inherit; font-family: inherit; cursor: pointer; }
+  #menu button b { background: #E3B957; color: #07170E; min-width: 28px; height: 28px; display: grid; place-items: center; font-size: 17px; }
+  #menu button.on, #menu button:hover { background: #E3B957; color: #07170E; } #menu button.on b, #menu button:hover b { background: #07170E; color: #E3B957; }
+</style>
+</head>
+<body>
+<section class="view" id="v1"><img src="assets/img/event.jpg" alt="الملتقى السنوي للأحبّة · Jahreskonferenz 13.12.2026"></section>
+
+<section class="view" id="v2">
+  <img class="bgimg" src="assets/img/event.jpg" alt="">
+  <div class="in">
+    <h1>امسح الرمز بهاتفك وتابع العرض مباشرةً<small>Code scannen &amp; live mitverfolgen</small></h1>
+    <div class="qrs">
+      <div class="qc"><h2>مسجد الأحبة – اختر لغتك<small>Moschee · Sprache wählen</small></h2><div class="qr" id="qrA"></div><div class="u" id="uA"></div></div>
+      <div class="qc"><h2>أكاديمية الأحبة للقرآن الكريم<small>Koranakademie</small></h2><div class="qr" id="qrB"></div><div class="u" id="uB"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v3"><iframe id="f3" allow="fullscreen" title="عرض المسجد"></iframe></section>
+<section class="view" id="v4"><iframe id="f4" allow="fullscreen" title="عرض الأكاديمية"></iframe></section>
+
+<div id="dock"><div id="menu">
+  <button data-n="1"><b>1</b>الخلفية</button>
+  <button data-n="2"><b>2</b>رمز QR</button>
+  <button data-n="3"><b>3</b>عرض المسجد</button>
+  <button data-n="4"><b>4</b>عرض الأكاديمية</button>
+</div></div>
+
+<script src="js/qr.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const SRC = { 3: 'presenter.html', 4: 'koran/presenter.html' };
+  let cur = 0, qrDone = false;
+
+  const fs = () => { const e = document.documentElement; if (!document.fullscreenElement && e.requestFullscreen) e.requestFullscreen().catch(() => {}); };
+  const toggleFs = () => document.fullscreenElement ? document.exitFullscreen() : fs();
+
+  function drawQr() {
+    if (qrDone) return; qrDone = true;
+    [['A', new URL('./', location.href).href], ['B', new URL('koran/', location.href).href]].forEach(([k, u]) => {
+      const q = qrcode(0, 'M'); q.addData(u); q.make();
+      $('qr' + k).innerHTML = q.createSvgTag({ cellSize: 8, margin: 0, scalable: true });
+      $('u' + k).textContent = u;
+    });
+  }
+  function hook(frame, n) {
+    const w = frame.contentWindow; if (!w) return;
+    w.addEventListener('keydown', onKey, true);
+    const st = w.document.createElement('style'); st.textContent = '#fs{display:none!important}'; w.document.head.appendChild(st);   // Vollbild steuert diese Seite
+    if (cur === n) w.focus();
+  }
+  function sel(n) {
+    if (!(n >= 1 && n <= 4)) return;
+    cur = n;
+    for (let i = 1; i <= 4; i++) $('v' + i).classList.toggle('on', i === n);
+    document.querySelectorAll('#menu button').forEach(b => b.classList.toggle('on', +b.dataset.n === n));
+    if (n === 2) drawQr();
+    if (SRC[n]) {
+      const f = $('f' + n);
+      if (!f.getAttribute('src')) { f.addEventListener('load', () => hook(f, n)); f.src = SRC[n]; }
+      else if (f.contentWindow) f.contentWindow.focus();
+    } else window.focus();
+    history.replaceState(null, '', '#' + n);
+    fs();
+  }
+  function onKey(e) {
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-4]$/.test(e.key)) { e.preventDefault(); e.stopImmediatePropagation(); sel(+e.key); }
+    else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); e.stopImmediatePropagation(); toggleFs(); }
+  }
+
+  window.addEventListener('keydown', onKey, true);
+  document.querySelectorAll('#menu button').forEach(b => b.addEventListener('click', () => sel(+b.dataset.n)));
+  $('v1').addEventListener('click', fs); $('v2').addEventListener('click', fs);
+  sel(+location.hash.slice(1) || 1);
+})();
+</script>
+</body>
+</html>
