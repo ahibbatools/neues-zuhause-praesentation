@@ -243,3 +243,7 @@ h2 { font-size: 2.57em; color: var(--cream); margin-top: 10px; }
 .flow .story { gap: 20px; } .flow .bee img { max-height: 260px; } .flow .cmph, .flow .cr { grid-template-columns: 1fr 34px 1.5fr; gap: 8px; } .flow .cr i { font-size: 1.2em; } .flow .cr .r { padding: 8px 12px; }
 
 .vhint { display: none; text-align: center; font-size: .9em; margin-top: 6px; } .flow .vhint { display: block; }
+
+.vidwrap { position: relative; } .vplay { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; display: flex; align-items: center; gap: 18px; padding: 18px 34px; background: rgba(5,15,9,.82); border: 2px solid var(--gold); color: var(--cream); font: 700 1.1em var(--title); cursor: pointer; z-index: 3; }
+.vplay i { font-style: normal; width: 2em; height: 2em; display: grid; place-items: center; background: var(--gold); color: var(--bg); } .vplay:hover { background: rgba(5,15,9,.95); }
+.vidwrap.ready .vplay, .screen .vplay { display: none; }
